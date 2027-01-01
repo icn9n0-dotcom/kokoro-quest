@@ -624,9 +624,9 @@
               <line x1="150" y1="45" x2="150" y2="195" stroke="#8A7662" stroke-width="4" class="normal-only"/>
               <line x1="65" y1="120" x2="235" y2="120" stroke="#8A7662" stroke-width="4" class="normal-only"/>
 
-              <!-- Closed Curtains (Filter ON) -->
+              <!-- Closed Curtains (Filter ON) with sharp light beam leaking through gap -->
               <g class="filter-only">
-                <rect x="65" y="45" width="170" height="150" fill="#D5DCE0"/>
+                <rect x="65" y="45" width="170" height="150" fill="#FFFFFF"/>
                 <rect x="55" y="38" width="90" height="172" rx="4" fill="#465359"/>
                 <rect x="152" y="38" width="93" height="172" rx="4" fill="#3F4B51"/>
                 <!-- Curtain folds -->
@@ -634,29 +634,50 @@
                 <line x1="112" y1="42" x2="112" y2="206" stroke="#364147" stroke-width="3"/>
                 <line x1="184" y1="42" x2="184" y2="206" stroke="#323C41" stroke-width="3"/>
                 <line x1="216" y1="42" x2="216" y2="206" stroke="#323C41" stroke-width="3"/>
-                <!-- Subtle light leak at curtain gap -->
-                <line x1="148.5" y1="45" x2="148.5" y2="205" stroke="#F4F6F7" stroke-width="2.5" opacity="0.7"/>
+                <!-- Sharp Glare Light leaking through gap -->
+                <polygon points="145,45 152,45 172,275 118,275" fill="#FFFFFF" opacity="0.52"/>
+                <line x1="148.5" y1="45" x2="148.5" y2="205" stroke="#FFFFFF" stroke-width="4"/>
               </g>
 
-              <!-- Normal State: Sitting Person smiling -->
+              <!-- Normal State: Sitting Person at Table enjoying Coffee -->
               <g class="normal-only">
                 <!-- Chair -->
-                <rect x="330" y="195" width="80" height="16" rx="4" fill="#9E7B56"/>
-                <rect x="398" y="135" width="12" height="125" rx="3" fill="#9E7B56"/>
-                <rect x="336" y="211" width="10" height="49" fill="#826344"/>
-                <!-- Person -->
-                <circle cx="368" cy="148" r="24" fill="#F6D0B1"/>
-                <!-- Hair -->
-                <path d="M344 146 C344 124, 392 124, 392 146 C384 134, 352 134, 344 146 Z" fill="#4B3E37"/>
+                <rect x="380" y="196" width="66" height="14" rx="4" fill="#9E7B56"/>
+                <rect x="434" y="138" width="12" height="122" rx="3" fill="#9E7B56"/>
+                <rect x="386" y="210" width="10" height="50" fill="#826344"/>
+
+                <!-- Person (proper full hair!) -->
+                <!-- Hair back/top -->
+                <circle cx="412" cy="144" r="26" fill="#4B3E37"/>
+                <!-- Face -->
+                <circle cx="408" cy="150" r="21" fill="#F6D0B1"/>
+                <!-- Bangs / Front hair -->
+                <path d="M387 148 C387 128, 430 128, 430 148 C422 138, 412 135, 405 142 C398 135, 392 140, 387 148 Z" fill="#4B3E37"/>
                 <!-- Smile Face -->
-                <circle cx="360" cy="148" r="2.5" fill="#333"/>
-                <circle cx="376" cy="148" r="2.5" fill="#333"/>
-                <path d="M361 157 Q368 164 375 157" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="399" cy="150" r="2.3" fill="#333"/>
+                <circle cx="413" cy="150" r="2.3" fill="#333"/>
+                <path d="M400 158 Q406 164 412 158" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
                 <!-- Body -->
-                <rect x="348" y="172" width="40" height="42" rx="14" fill="#5C8396"/>
-                <!-- Mug -->
-                <rect x="315" y="182" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#5C8396" stroke-width="2"/>
-                <text x="368" y="108" font-size="14" fill="#5C8396" text-anchor="middle" font-weight="bold">朝の光が心地いい</text>
+                <rect x="390" y="172" width="38" height="40" rx="14" fill="#5C8396"/>
+                <!-- Arm reaching gracefully to coffee -->
+                <path d="M394 185 Q368 192 356 196" fill="none" stroke="#5C8396" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="354" cy="196" r="5.5" fill="#F6D0B1"/>
+
+                <!-- Wooden Cafe Table -->
+                <rect x="275" y="198" width="110" height="10" rx="4" fill="#A67C52"/>
+                <rect x="324" y="208" width="12" height="50" fill="#8B633F"/>
+                <rect x="298" y="254" width="64" height="7" rx="3" fill="#765233"/>
+
+                <!-- Coffee Cup & Saucer with Steam -->
+                <ellipse cx="332" cy="196" rx="18" ry="3.5" fill="#FFFFFF" stroke="#C9B9A6" stroke-width="1.2"/>
+                <path d="M320 182 L344 182 L341 195 L323 195 Z" fill="#FFFFFF" stroke="#5C8396" stroke-width="1.8"/>
+                <path d="M343 185 C350 185, 350 192, 342 192" fill="none" stroke="#5C8396" stroke-width="1.8"/>
+                <line x1="322" y1="184" x2="342" y2="184" stroke="#6F4E37" stroke-width="2.5"/>
+                <!-- Gentle Steam -->
+                <path d="M327 177 Q324 170 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                <path d="M336 177 Q339 170 335 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+                <text x="380" y="106" font-size="14" fill="#5C8396" text-anchor="middle" font-weight="bold">朝のコーヒーが心地いい</text>
               </g>
 
               <!-- Filter ON: Person lying in bed/futon under gravity arrows -->
@@ -670,13 +691,14 @@
                 <!-- Futon / Bed -->
                 <rect x="275" y="232" width="265" height="32" rx="8" fill="#5E6B73"/>
                 <rect x="285" y="218" width="52" height="22" rx="6" fill="#C9D1D5"/>
-                <!-- Person Head on Pillow -->
-                <circle cx="315" cy="212" r="21" fill="#E3C7B0"/>
-                <path d="M294 210 C294 190, 336 190, 336 210 C328 198, 302 198, 294 210 Z" fill="#3B3532"/>
+                <!-- Person Head on Pillow (proper full hair!) -->
+                <circle cx="315" cy="208" r="24" fill="#3B3532"/>
+                <circle cx="315" cy="212" r="19" fill="#E3C7B0"/>
+                <path d="M296 208 C296 190, 334 190, 334 208 C326 198, 304 198, 296 208 Z" fill="#3B3532"/>
                 <!-- Sad / Exhausted Face -->
-                <line x1="304" y1="210" x2="311" y2="213" stroke="#333" stroke-width="2" stroke-linecap="round"/>
-                <line x1="319" y1="213" x2="326" y2="210" stroke="#333" stroke-width="2" stroke-linecap="round"/>
-                <path d="M308 223 Q315 218 322 223" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                <line x1="305" y1="210" x2="312" y2="213" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                <line x1="318" y1="213" x2="325" y2="210" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                <path d="M309 223 Q315 218 321 223" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
                 <!-- Heavy Blanket -->
                 <path d="M332 196 C380 185, 485 185, 535 212 L535 256 L332 256 Z" fill="#465760"/>
                 <text x="415" y="56" font-size="13" fill="#3A6073" text-anchor="middle" font-weight="bold">体が鉛のように重い…</text>
@@ -720,23 +742,24 @@
                 <path d="M425 136 L350 175" stroke="#5C6B73" stroke-width="2.5" stroke-dasharray="5,4"/>
               </g>
 
-              <!-- Person Center -->
-              <g>
-                <circle cx="300" cy="205" r="32" fill="#F6D0B1" class="desaturate-target"/>
-                <path d="M268 202 C268 170, 332 170, 332 202 C320 186, 280 186, 268 202 Z" fill="#4B3E37"/>
-                <path d="M262 244 C262 234, 338 234, 338 244 L348 272 L252 272 Z" fill="#5C8396" class="desaturate-target"/>
+              <!-- Person Center (proper full hair!) -->
+              <g class="desaturate-target">
+                <circle cx="300" cy="198" r="36" fill="#4B3E37"/>
+                <circle cx="300" cy="206" r="29" fill="#F6D0B1"/>
+                <path d="M271 200 C271 174, 329 174, 329 200 C318 186, 306 184, 300 192 C294 184, 282 186, 271 200 Z" fill="#4B3E37"/>
+                <path d="M262 244 C262 234, 338 234, 338 244 L348 272 L252 272 Z" fill="#5C8396"/>
 
                 <!-- Normal Smile -->
                 <g class="normal-only">
-                  <circle cx="288" cy="205" r="3.2" fill="#333"/>
-                  <circle cx="312" cy="205" r="3.2" fill="#333"/>
-                  <path d="M289 218 Q300 227 311 218" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="289" cy="206" r="3" fill="#333"/>
+                  <circle cx="311" cy="206" r="3" fill="#333"/>
+                  <path d="M290 218 Q300 227 310 218" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
                 </g>
                 <!-- Sad / Overwhelmed -->
                 <g class="filter-only">
-                  <line x1="281" y1="202" x2="293" y2="207" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="307" y1="207" x2="319" y2="202" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M290 222 Q300 214 310 222" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="282" y1="203" x2="293" y2="208" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="307" y1="208" x2="318" y2="203" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M291 222 Q300 214 309 222" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
                 </g>
               </g>
 
@@ -762,11 +785,19 @@
             <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
               <rect width="600" height="340" fill="#F5F3EE" class="desaturate-target"/>
 
-              <!-- Center Person (behind cards, never blocking text) -->
-              <g class="desaturate-target">
-                <circle cx="300" cy="158" r="34" fill="#F6D0B1"/>
-                <path d="M266 155 C266 123, 334 123, 334 155 C322 138, 278 138, 266 155 Z" fill="#4B3E37"/>
-                <path d="M258 200 C258 188, 342 188, 342 200 L354 300 L246 300 Z" fill="#5C8396"/>
+              <!-- Soft translucent fog tint behind person and cards (never hiding the person!) -->
+              <rect width="600" height="340" fill="#DCE3E7" opacity="0.28" class="filter-only" pointer-events="none"/>
+
+              <!-- Center Person (ALWAYS visible & crisp, proper full hair!) -->
+              <g>
+                <!-- Hair back/top -->
+                <circle cx="300" cy="150" r="38" fill="#4B3E37" class="desaturate-target"/>
+                <!-- Face -->
+                <circle cx="300" cy="158" r="31" fill="#F6D0B1" class="desaturate-target"/>
+                <!-- Bangs / Front hair -->
+                <path d="M269 152 C269 124, 331 124, 331 152 C320 137, 307 135, 300 144 C293 135, 280 137, 269 152 Z" fill="#4B3E37" class="desaturate-target"/>
+                <!-- Body -->
+                <path d="M258 200 C258 188, 342 188, 342 200 L354 300 L246 300 Z" fill="#5C8396" class="desaturate-target"/>
 
                 <!-- Normal Smile -->
                 <g class="normal-only">
@@ -776,18 +807,15 @@
                 </g>
                 <!-- Filter ON: Troubled / Exhausted -->
                 <g class="filter-only">
-                  <line x1="280" y1="155" x2="293" y2="160" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="307" y1="160" x2="320" y2="155" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M290 175 Q300 167 310 175" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="280" y1="155" x2="293" y2="160" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="307" y1="160" x2="320" y2="155" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M290 175 Q300 167 310 175" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
                 </g>
               </g>
 
-              <!-- Soft translucent fog tint (no opaque white ovals covering cards) -->
-              <rect width="600" height="340" fill="#DCE3E7" opacity="0.26" class="filter-only" pointer-events="none"/>
-
               <!-- Organized Item Cards (kept crisp above fog so text stays readable) -->
               <!-- Top Left: Food / Loss of Appetite -->
-              <rect x="36" y="38" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#C5CDD2" stroke-width="2"/>
+              <rect x="36" y="38" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C5CDD2" stroke-width="2"/>
               <circle cx="76" cy="84" r="20" fill="#FDE8D7" stroke="#E0A97E" stroke-width="2" class="desaturate-target"/>
               <circle cx="76" cy="84" r="10" fill="#F29E4C" class="normal-only"/>
               <circle cx="76" cy="84" r="10" fill="#A0A8AD" class="filter-only"/>
@@ -796,7 +824,7 @@
               <text x="146" y="99" font-size="11.5" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">食欲がない</text>
 
               <!-- Top Right: Sound / Hearing -->
-              <rect x="398" y="38" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#C5CDD2" stroke-width="2"/>
+              <rect x="398" y="38" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C5CDD2" stroke-width="2"/>
               <path d="M418 84 Q428 64 438 84 T458 84" fill="none" stroke="#5C8396" stroke-width="2.5" class="normal-only"/>
               <path d="M414 84 L422 62 L430 106 L438 58 L446 110 L454 72 L462 84" fill="none" stroke="#A94442" stroke-width="2.8" class="filter-only"/>
               <text x="514" y="77" font-size="13.5" fill="#2C3539" text-anchor="middle" font-weight="bold">音・会話</text>
@@ -804,7 +832,7 @@
               <text x="514" y="99" font-size="11.5" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">うるさい・不明</text>
 
               <!-- Bottom Left: Book -->
-              <rect x="36" y="212" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#C5CDD2" stroke-width="2"/>
+              <rect x="36" y="212" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C5CDD2" stroke-width="2"/>
               <rect x="54" y="236" width="38" height="44" rx="4" fill="#5C8396" class="desaturate-target"/>
               <line x1="62" y1="248" x2="84" y2="248" stroke="#FFFFFF" stroke-width="2"/>
               <line x1="62" y1="258" x2="84" y2="258" stroke="#FFFFFF" stroke-width="2"/>
@@ -814,7 +842,7 @@
               <text x="146" y="273" font-size="11.5" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">頭に入らない</text>
 
               <!-- Bottom Right: TV / Drama -->
-              <rect x="398" y="212" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#C5CDD2" stroke-width="2"/>
+              <rect x="398" y="212" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C5CDD2" stroke-width="2"/>
               <rect x="416" y="238" width="46" height="34" rx="4" fill="#3A6073" class="desaturate-target"/>
               <rect x="421" y="243" width="36" height="24" rx="2" fill="#A9D2E8" class="normal-only"/>
               <rect x="421" y="243" width="36" height="24" rx="2" fill="#7D8A91" class="filter-only"/>
@@ -845,7 +873,7 @@
             <div class="compare-cols">
               <div class="compare-col">
                 <strong>通常状態</strong>
-                朝の光が心地よく、椅子に座って穏やかに一日のスタートを切れる感覚。
+                朝の光が心地よく、テーブルで優雅にコーヒーを飲みながら穏やかに一日を始められる感覚。
               </div>
               <div class="compare-col on">
                 <strong>フィルターON</strong>
