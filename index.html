@@ -1,1112 +1,1113 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ココロのフィルター体験 — 「見えている世界」のちがいをイラストで知る</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            warmbg: '#F9F7F4',
-            slateaccent: '#3A6073',
-            slatesoft: '#5C8396',
-          },
-          fontFamily: {
-            sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ココロのフィルター体験 | うつ病の感覚と寄り添いを学ぶ</title>
+  <meta name="description" content="うつ病を抱える方の見ている世界や感覚をスイッチ切り替えで体験し、当事者の声と寄り添いのヒントを学ぶウェブアプリです。">
   <style>
+    :root {
+      --bg-color: #F9F7F4;
+      --card-bg: #FFFFFF;
+      --text-main: #2C3539;
+      --text-sub: #5A6B73;
+      --accent: #3A6073;
+      --accent-light: #5C8396;
+      --accent-soft: #EBF1F4;
+      --border: #E2DDD5;
+      --danger-soft: #FDECEC;
+      --danger-text: #A94442;
+      --ok-soft: #EAF5EE;
+      --ok-text: #2D6A4F;
+      --shadow: 0 4px 16px rgba(44, 53, 57, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #F9F7F4;
-      color: #2D3748;
-      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* トグルスイッチのアニメーション */
-    .toggle-track {
-      transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .toggle-thumb {
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .toggle-btn[aria-checked="true"] .toggle-track {
-      background-color: #3A6073;
-    }
-    .toggle-btn[aria-checked="true"] .toggle-thumb {
-      transform: translateX(36px);
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
     }
 
-    /* ホットスポットの穏やかなパルスアニメーション */
-    @keyframes softPulse {
-      0%, 100% {
-        transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 0 0 0 rgba(58, 96, 115, 0.55);
-      }
-      50% {
-        transform: translate(-50%, -50%) scale(1.08);
-        box-shadow: 0 0 0 10px rgba(58, 96, 115, 0);
-      }
-    }
-    .hotspot-btn {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      animation: softPulse 2.4s infinite ease-in-out;
-      transition: opacity 0.35s ease, transform 0.2s ease;
+    /* Notice Banner */
+    .notice-banner {
+      background: #F0ECE6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      text-align: center;
     }
 
-    /* SVG内のトランジション（パッと切り替わる感覚） */
-    .svg-transition {
-      transition: opacity 0.38s cubic-bezier(0.4, 0, 0.2, 1), filter 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    /* タブ切り替え時のフェード */
+    header h1 {
+      font-size: 1.65rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #EDE9E1;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .tab-fade {
-      animation: fadeIn 0.3s ease-out forwards;
+
+    /* Scene Selector */
+    .scene-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
 
-    /* ポップアップアニメーション */
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-slide-up {
-      animation: slideUp 0.25s ease-out forwards;
+    .scene-pill {
+      flex: 1;
+      min-width: 150px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-sub);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
     }
 
-    /* 思考の渦のゆっくりした回転 */
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .scene-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
     }
-    .spin-slow {
-      transform-origin: 180px 104px;
-      animation: slowSpin 16s linear infinite;
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* Toggle Switch */
+    .switch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--accent-soft);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .switch-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: color 0.2s;
+      user-select: none;
+    }
+
+    .switch-label.active {
+      color: var(--accent);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 64px;
+      height: 34px;
+      background: #C8D1D6;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toggle-switch.on {
+      background: var(--accent);
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(30px);
+    }
+
+    /* Scene Stage */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F4F1EC;
+      margin-bottom: 16px;
+    }
+
+    .stage-wrapper svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: filter 0.4s ease;
+    }
+
+    .filter-only {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .normal-only {
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+
+    .filter-on .filter-only {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .filter-on .normal-only {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filter-on .desaturate-target {
+      filter: grayscale(75%) brightness(0.86) contrast(0.95);
+    }
+
+    /* Hotspot Buttons */
+    .hotspot {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-size: 1.1rem;
+      font-weight: bold;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+      transition: all 0.25s ease;
+      z-index: 10;
+    }
+
+    .filter-on .hotspot {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .hotspot:hover, .hotspot.selected {
+      background: #223B47;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    /* Voice Box */
+    .voice-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      min-height: 76px;
+    }
+
+    .voice-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .voice-box-text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .scene-caption {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Comparison Tab */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .compare-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #FAF8F5;
+    }
+
+    .compare-item h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .compare-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .compare-col {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+    }
+
+    .compare-col strong {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+      color: var(--text-sub);
+    }
+
+    .compare-col.on {
+      background: #F1F5F7;
+      border-color: #C3D2DA;
+    }
+
+    .compare-col.on strong {
+      color: var(--accent);
+    }
+
+    /* Voices Tab */
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .voices-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .voice-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .voice-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-icon {
+      font-size: 1.3rem;
+    }
+
+    .voice-cat {
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .voice-quote {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .voice-desc {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    /* Tips Tab */
+    .tips-section {
+      margin-bottom: 24px;
+    }
+
+    .tips-section h2 {
+      font-size: 1.12rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pillar-card {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .pillar-card .num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .reframe-table {
+      display: grid;
+      gap: 10px;
+    }
+
+    .reframe-row {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr;
+      align-items: center;
+      gap: 8px;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .reframe-ng {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .reframe-arrow {
+      text-align: center;
+      color: var(--text-sub);
+      font-weight: bold;
+    }
+
+    .reframe-ok {
+      background: var(--ok-soft);
+      color: var(--ok-text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .support-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .support-item {
+      background: #FAF8F5;
+      border-left: 4px solid var(--accent-light);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .support-item strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .supporter-note {
+      background: #FFFDF8;
+      border: 1px solid #E8DCC4;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .compare-cols, .pillar-grid {
+        grid-template-columns: 1fr;
+      }
+      .reframe-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .reframe-arrow {
+        transform: rotate(90deg);
+      }
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex justify-center bg-warmbg">
-  <!-- モバイルファーストの中央コンテナ -->
-  <div class="w-full max-w-[480px] min-h-screen flex flex-col bg-warmbg shadow-[0_0_40px_rgba(45,55,72,0.06)] relative pb-24">
+<body>
+  <div class="container">
+    <div class="notice-banner">
+      ※ 本アプリはうつ病の感覚・体験の一例を紹介する教育コンテンツです。感じ方には個人差があり、医療診断を目的とするものではありません。
+    </div>
 
-    <!-- 1. ヘッダー + 控えめな配慮注記 -->
-    <header class="sticky top-0 z-30 bg-warmbg/95 backdrop-blur-md border-b border-stone-200/70 px-5 pt-3.5 pb-3">
-      <div class="flex items-center gap-3">
-        <!-- アプリアイコン -->
-        <div class="w-10 h-10 rounded-2xl bg-slateaccent/10 border border-slateaccent/20 flex items-center justify-center flex-shrink-0">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3A6073" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="7" />
-            <path d="M12 5a7 7 0 0 1 0 14" fill="#3A6073" fill-opacity="0.2" />
-            <path d="M5 12h14" stroke-dasharray="2 2" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-slate-800 leading-tight">
-            ココロのフィルター体験
-          </h1>
-          <p class="text-[11px] text-slate-500 mt-0.5">
-            「見えている世界」のちがいをイラストで知る
-          </p>
-        </div>
-      </div>
-      <!-- 上部の控えめな注記 -->
-      <p class="mt-2.5 text-[10px] text-slate-500 bg-stone-200/50 rounded-lg px-2.5 py-1 text-center">
-        ※症状の現れ方は人それぞれ異なります。これは代表的な感覚の一例です。
-      </p>
+    <header>
+      <h1>ココロのフィルター体験</h1>
+      <p>スイッチを切り替えて、うつ病のときの「見え方・聞こえ方・重さ」をのぞいてみませんか</p>
     </header>
 
-    <!-- メインコンテンツ -->
-    <main class="flex-1 px-4 pt-4 pb-6">
-
-      <!-- ===================================================== -->
-      <!-- タブ3：当事者の声（カテゴリ絞り込み付き・全10件） -->
-      <!-- ===================================================== -->
-      <section id="tab-voices" class="hidden tab-fade space-y-4">
-        <div class="px-1">
-          <h2 class="text-sm font-bold text-slate-800">当事者の声</h2>
-          <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-            「外から見える姿」と「内側の感覚」の対比です。カテゴリで絞り込んで読むことができます。
-          </p>
-        </div>
-
-        <!-- カテゴリフィルター -->
-        <div id="voice-filters" class="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
-          <button type="button" data-filter="all" class="voice-filter-btn flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slateaccent text-white shadow-sm transition-colors">
-            すべて (10)
-          </button>
-          <button type="button" data-filter="body" class="voice-filter-btn flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-stone-200/70 text-slate-600 hover:bg-stone-200 transition-colors">
-            身体・光・音 (4)
-          </button>
-          <button type="button" data-filter="daily" class="voice-filter-btn flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-stone-200/70 text-slate-600 hover:bg-stone-200 transition-colors">
-            思考・日常 (3)
-          </button>
-          <button type="button" data-filter="words" class="voice-filter-btn flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-stone-200/70 text-slate-600 hover:bg-stone-200 transition-colors">
-            言葉・人間関係 (3)
-          </button>
-        </div>
-
-        <!-- 当事者の声カード一覧 -->
-        <div id="voice-cards-list" class="space-y-3.5">
-
-          <!-- 1. 身体・光・音：日の光が苦痛 -->
-          <article data-category="body" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">日の光が眩しすぎて苦痛</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">身体・光・音</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">晴れた気持ちのいい朝なのに、遮光カーテンを閉め切って部屋を暗くしている。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「外が晴れていても、日の光が刺さるように眩しくて苦痛。明るい世界と自分が切り離されたみたいでしんどい。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">暗くするのは気分が落ち込んでいるからだけではなく、強い光から目や脳を守るための自然な反応です。</p>
-            </div>
-          </article>
-
-          <!-- 2. 身体・光・音：布団から起き上がれない重さ -->
-          <article data-category="body" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">布団から起き上がれない重さ</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">身体・光・音</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">ずっと布団に入ったまま寝込んでいて、怠けているように見えてしまう。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「頭では『起きなきゃ』と分かっているのに、体が鉛のように重くて指一本動かすのもやっと。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">気持ちの問題ではなく、脳や自律神経のエネルギーが枯渇し、物理的に動けなくなっている状態です。</p>
-            </div>
-          </article>
-
-          <!-- 3. 身体・光・音：音がうるさい・意味が理解できない -->
-          <article data-category="body" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">音がうるさい・意味が理解できない</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">身体・光・音</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">話しかけても反応が鈍く、話を聞いていないように見える。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「周りの生活音がすべて大きく響いてうるさい。声は聞こえているのに、意味として頭に入ってこなくて戸惑う。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">音を聞き分けるフィルターが弱まり、会話の情報を処理するだけでも強い疲労を感じやすくなります。</p>
-            </div>
-          </article>
-
-          <!-- 4. 身体・光・音：食欲が湧かない -->
-          <article data-category="body" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">食欲が湧かない・味がしない</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">身体・光・音</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">せっかく用意した食事や好きな食べ物でも、ほとんど手をつけずに残してしまう。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「ご飯を見ても食べる気力が湧かない。口に入れても味がしなくて、飲み込むことさえ大変。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">お腹が空く感覚自体が薄れたり、噛む・飲み込むという動作が重荷になったりします。</p>
-            </div>
-          </article>
-
-          <!-- 5. 思考・日常：本が読めない -->
-          <article data-category="daily" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">文字が滑って本が読めない</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200/70">思考・日常</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">休んでいる時間があるなら、好きな本でも読んで気分転換すればよさそうに見える。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「同じ行を何度も目で追うだけで、文字が上滑りして意味が頭に残らない。数ページでぐったり疲れる。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">思考の霧（ブレインフォグ）によって集中力と記憶の保持が一時的に難しくなっています。</p>
-            </div>
-          </article>
-
-          <!-- 6. 思考・日常：大好きだったドラマも見れない -->
-          <article data-category="daily" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">大好きだったドラマも見れない</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200/70">思考・日常</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">以前は夢中になっていた趣味や番組なのに、テレビもつけずに過ごしている。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「映像やセリフの情報量が多すぎてストーリーが追えない。楽しめない自分にまた落ち込んでしまう。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">「好きだったこと」ができなくなる喪失感そのものが、大きなつらさにつながっています。</p>
-            </div>
-          </article>
-
-          <!-- 7. 思考・日常：回復の波 -->
-          <article data-category="daily" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">昨日できたことが今日はできない</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200/70">思考・日常</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">昨日は少し笑って話せていたのに、今日は急に寝込んでしまって理解しにくい。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「少し良くなったと思ったのに、次の日には動けない。自分でも体調の波が予測できなくて情けない。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">回復は一直線ではなく、良い日と悪い日を行き来しながら少しずつ進むのが一般的です。</p>
-            </div>
-          </article>
-
-          <!-- 8. 言葉・人間関係：励ましへの戸惑い -->
-          <article data-category="words" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">「何をどう頑張ればいいの？」</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/70">言葉・人間関係</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">励ますつもりで声をかけたのに、急に暗い顔になったり黙り込んだりする。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「もう今日を生きるだけで精一杯頑張っているのに、『何をどう頑張ればいいの？』と追い詰められた気持ちになる。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">当事者はすでに限界まで頑張っています。前向きな言葉でも、時には重荷として届いてしまいます。</p>
-            </div>
-          </article>
-
-          <!-- 9. 言葉・人間関係：休んでいる罪悪感 -->
-          <article data-category="words" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">休んでいることへの強い罪悪感</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/70">言葉・人間関係</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">自宅で横になっているから、のんびり休めているように見える。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「周りに迷惑をかけている気がして、横になっていても頭の中は『すみません』でいっぱい。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">「休むことも大切な治療」と周囲が繰り返し伝えることで、少しずつ罪悪感が和らぎます。</p>
-            </div>
-          </article>
-
-          <!-- 10. 言葉・人間関係：返信のプレッシャー -->
-          <article data-category="words" class="voice-card bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-slateaccent/10 text-slateaccent flex items-center justify-center flex-shrink-0">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </span>
-                <span class="text-xs font-bold text-slate-800">短い返信さえ重いプレッシャー</span>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/70">言葉・人間関係</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-              <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-              <p class="text-xs text-slate-700 leading-relaxed">メッセージを送っても既読がつかない、あるいは何日も返信が返ってこない。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-              <p class="text-xs text-slate-700 leading-relaxed font-medium">「『大丈夫？』の一言にさえ、なんて返せばいいか考えているうちに電池が切れてスマホを閉じてしまう。」</p>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">返事がないのは嫌われたからではなく、言葉を選ぶエネルギーが今だけ足りないサインです。</p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- タブ4：寄り添いヒント（4セクション構成で大幅拡充） -->
-      <!-- ===================================================== -->
-      <section id="tab-hints" class="hidden tab-fade space-y-5">
-        <div class="px-1">
-          <h2 class="text-sm font-bold text-slate-800">寄り添いヒント</h2>
-          <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-            当事者にとっても、支える人にとっても無理のない関わり方をまとめました。
-          </p>
-        </div>
-
-        <!-- a. 基本の3つの姿勢 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-slateaccent/10 text-slateaccent flex items-center justify-center text-xs font-bold">A</span>
-            <h3 class="text-xs font-bold text-slate-800">基本の3つの姿勢</h3>
-          </div>
-          <div class="space-y-2.5">
-            <div class="flex gap-3 items-start p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <span class="w-6 h-6 rounded-full bg-slateaccent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-              <div>
-                <div class="text-xs font-bold text-slate-800">当事者はすでに頑張っている</div>
-                <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">今日を生きているだけで、見えないところで精一杯エネルギーを使っています。「もっと頑張らせる」のではなく「休める安心」を届けます。</p>
-              </div>
-            </div>
-            <div class="flex gap-3 items-start p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <span class="w-6 h-6 rounded-full bg-slateaccent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-              <div>
-                <div class="text-xs font-bold text-slate-800">解決しようとしすぎない</div>
-                <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">正しいアドバイスや励ましよりも、「つらいんだね」「ここにいるよ」と今の状態をそのまま受け止めることが心の負担を減らします。</p>
-              </div>
-            </div>
-            <div class="flex gap-3 items-start p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <span class="w-6 h-6 rounded-full bg-slateaccent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-              <div>
-                <div class="text-xs font-bold text-slate-800">回復に波があることを前提にする</div>
-                <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">昨日できたことが今日できなくても、後退したわけではありません。「今日は調子が揺らぐ日なんだね」と長い目で見守ります。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- b. 言い換え辞典（7組の対比カード） -->
-        <div class="space-y-2.5">
-          <div class="flex items-center gap-2 px-1">
-            <span class="w-6 h-6 rounded-lg bg-slateaccent/10 text-slateaccent flex items-center justify-center text-xs font-bold">B</span>
-            <h3 class="text-xs font-bold text-slate-800">言い換え辞典（7組の対比）</h3>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「がんばってね！」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「いつもお疲れさま」「今日はゆっくり休んでね」</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「気分転換に外に出ようよ」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「無理のないペースで大丈夫だよ」「気が向いたらでいいよ」</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「何か手伝うことある？」「何でも言ってね」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「今日はお弁当買っておくね」「お茶かスープ、どっちがいい？」</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「早く良くなるといいね」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「焦らずゆっくり休んでね」「回復には時間がかかるよね」</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「どうしてできないの？」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「今はしんどい時期だね」「できない日があっても大丈夫だよ」</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「元気そうに見えるけどな」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「外から見えにくいけれど、大変だよね」</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-3.5 shadow-sm space-y-2">
-            <div class="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-100">
-              <div class="text-[10px] font-bold text-rose-700">× かけがちな言葉</div>
-              <p class="text-xs text-slate-700 mt-0.5">「もっと前向きに考えよう」</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-              <div class="text-[10px] font-bold text-slateaccent">○ 負担になりにくい言葉</div>
-              <p class="text-xs text-slate-800 font-medium mt-0.5">「今は無理に前を向かなくていいよ」「そばにいるよ」</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- c. 日常のシーン別・具体的なサポート例 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-slateaccent/10 text-slateaccent flex items-center justify-center text-xs font-bold">C</span>
-            <h3 class="text-xs font-bold text-slate-800">日常のシーン別・サポート例</h3>
-          </div>
-          <div class="grid grid-cols-1 gap-2.5">
-            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <div class="text-xs font-bold text-slate-800">朝の起床</div>
-              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">無理にカーテンを開けたり起こしたりせず、「今日はもう少し横になっていてもいいよ」とプレッシャーを外す。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <div class="text-xs font-bold text-slate-800">食事・食欲低下</div>
-              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">「ちゃんと食べて」と迫らず、ゼリーやスープ、一口サイズのものなど食べやすい形にしてそっと置いておく。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <div class="text-xs font-bold text-slate-800">光や音の環境調整</div>
-              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">照明を少し落とし、遮光カーテンを使う。テレビの音量や生活音を控えめにするなど、静かで落ち着いた環境を保つ。</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/60">
-              <div class="text-xs font-bold text-slate-800">会話や連絡の取り方</div>
-              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">連絡の最後に「返信は不要だよ」と添える。質問するときは選択肢を2つ程度に絞り、答える負担を減らす。</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- d. 支える人（家族・周囲）自身へのメッセージ -->
-        <div class="bg-slateaccent/10 rounded-3xl border border-slateaccent/25 p-4 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-slateaccent text-white flex items-center justify-center text-xs font-bold">D</span>
-            <h3 class="text-xs font-bold text-slateaccent">支えるあなた自身へ</h3>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            大切な人を支えようと一生懸命になるほど、あなた自身の心や体も疲れてしまいます。どうか一人で抱え込まず、以下のことも大切にしてください。
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-700 pt-1">
-            <li class="flex items-start gap-2"><span class="text-slateaccent font-bold">•</span><span>完璧に寄り添おうとせず、「今日はここまででOK」と自分を許す。</span></li>
-            <li class="flex items-start gap-2"><span class="text-slateaccent font-bold">•</span><span>少し離れてお茶を飲む、散歩するなど、自分のほっとする時間を確保する。</span></li>
-            <li class="flex items-start gap-2"><span class="text-slateaccent font-bold">•</span><span>医療機関や地域の相談窓口、家族会など、頼れる第三者の力を借りる。</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- タブ2：フィルター比較 -->
-      <!-- ===================================================== -->
-      <section id="tab-compare" class="hidden tab-fade space-y-4">
-        <div class="px-1">
-          <h2 class="text-sm font-bold text-slate-800">通常とフィルターONの比較</h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">同じ日常でも、見え方や重さがこれだけ変わります。</p>
-        </div>
-
-        <!-- 比較カード1 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm">
-          <h3 class="text-xs font-bold text-slate-800 mb-3">1. 世界の色彩と重さ（朝の寝室）</h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
-              <div class="aspect-[4/3] bg-[#FDF3E3] flex items-center justify-center p-2">
-                <svg viewBox="0 0 120 90" class="w-full h-full">
-                  <rect width="120" height="65" fill="#FDF3E3" />
-                  <rect y="65" width="120" height="25" fill="#E8D3B9" />
-                  <circle cx="24" cy="22" r="10" fill="#FCD34D" />
-                  <rect x="44" y="54" width="52" height="16" rx="4" fill="#F9D58B" />
-                  <circle cx="62" cy="36" r="8" fill="#F7D3B5" />
-                  <rect x="54" y="44" width="16" height="16" rx="5" fill="#E89292" />
-                </svg>
-              </div>
-              <div class="py-1.5 text-center text-[11px] font-medium text-slate-600">通常状態</div>
-            </div>
-            <div class="rounded-2xl overflow-hidden border border-slate-300 bg-slate-100">
-              <div class="aspect-[4/3] bg-[#64748B] flex items-center justify-center p-2">
-                <svg viewBox="0 0 120 90" class="w-full h-full">
-                  <rect width="120" height="65" fill="#64748B" />
-                  <rect y="65" width="120" height="25" fill="#475569" />
-                  <rect x="8" y="8" width="16" height="38" fill="#334155" />
-                  <rect x="26" y="8" width="16" height="38" fill="#334155" />
-                  <line x1="25" y1="8" x2="25" y2="46" stroke="#FFFFFF" stroke-width="2.2" />
-                  <rect x="44" y="54" width="52" height="16" rx="4" fill="#94A3B8" />
-                  <circle cx="90" cy="49" r="6" fill="#CBD5E1" />
-                  <path d="M44 54 Q62 42 84 48 L84 68 L44 68 Z" fill="#475569" />
-                  <path d="M58 12 L66 12 L66 26 L70 26 L62 36 L54 26 L58 26 Z" fill="#1E293B" />
-                </svg>
-              </div>
-              <div class="py-1.5 text-center text-[11px] font-semibold text-slateaccent">フィルターON</div>
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-600 mt-2.5 leading-relaxed">
-            外が晴れていても、日の光が眩しすぎて苦痛に感じ、思わず遮光カーテンを閉めてしまいます。体も鉛のように重く、布団から起き上がれずに寝込んでしまうことがあります。
-          </p>
-        </div>
-
-        <!-- 比較カード2 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm">
-          <h3 class="text-xs font-bold text-slate-800 mb-3">2. 情報・言葉のフィルター（励ましの言葉）</h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
-              <div class="aspect-[4/3] bg-[#FDF6E9] flex items-center justify-center p-2">
-                <div class="bg-white border-2 border-amber-300 rounded-2xl px-3 py-2 text-[11px] font-bold text-slate-700 shadow-sm">
-                  がんばってね！
-                </div>
-              </div>
-              <div class="py-1.5 text-center text-[11px] font-medium text-slate-600">通常状態</div>
-            </div>
-            <div class="rounded-2xl overflow-hidden border border-slate-300 bg-slate-100">
-              <div class="aspect-[4/3] bg-[#475569] flex flex-col items-center justify-center gap-1.5 p-2">
-                <div class="bg-slate-800 border border-slate-400 text-white rounded-lg px-2 py-1 text-[10px] font-bold">
-                  何をどう頑張れば…
-                </div>
-                <div class="bg-slate-800 border border-slate-400 text-white rounded-lg px-2 py-1 text-[10px] font-bold">
-                  自分がダメだから…
-                </div>
-              </div>
-              <div class="py-1.5 text-center text-[11px] font-semibold text-slateaccent">フィルターON</div>
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-600 mt-2.5 leading-relaxed">
-            当事者はすでに、今日を生きるだけで精一杯頑張っています。「何をどう頑張ればいいの？」という戸惑いや焦りにつながることがあります。
-          </p>
-        </div>
-
-        <!-- 比較カード3 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm">
-          <h3 class="text-xs font-bold text-slate-800 mb-3">3. 思考の霧・ブレインフォグ</h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
-              <div class="aspect-[4/3] bg-[#F7F1E5] flex items-center justify-center">
-                <svg viewBox="0 0 120 90" class="w-full h-full">
-                  <path d="M60 72 Q60 40 30 22" stroke="#EAB308" stroke-width="4" fill="none" stroke-linecap="round" />
-                  <path d="M60 72 Q60 40 90 22" stroke="#38BDF8" stroke-width="4" fill="none" stroke-linecap="round" />
-                  <circle cx="30" cy="20" r="9" fill="#FDE68A" />
-                  <circle cx="90" cy="20" r="9" fill="#BAE6FD" />
-                  <circle cx="60" cy="70" r="10" fill="#F7D3B5" />
-                </svg>
-              </div>
-              <div class="py-1.5 text-center text-[11px] font-medium text-slate-600">通常状態</div>
-            </div>
-            <div class="rounded-2xl overflow-hidden border border-slate-300 bg-slate-100">
-              <div class="aspect-[4/3] bg-[#94A3B8] flex items-center justify-center">
-                <svg viewBox="0 0 120 90" class="w-full h-full">
-                  <path d="M24 22 C 90 10, 20 60, 96 30 C 110 70, 30 75, 60 55" stroke="#334155" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                  <circle cx="60" cy="70" r="10" fill="#CBD5E1" />
-                  <ellipse cx="60" cy="36" rx="44" ry="20" fill="#E2E8F0" fill-opacity="0.45" />
-                </svg>
-              </div>
-              <div class="py-1.5 text-center text-[11px] font-semibold text-slateaccent">フィルターON</div>
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-600 mt-2.5 leading-relaxed">
-            周りの音がうるさく感じられたり、聞こえているのに意味が理解できなかったりします。また、食欲がなく食べる気力が湧かない、「本が読めない」「大好きだったドラマも見れない」と感じることもあります。
-          </p>
-        </div>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- タブ3：当事者の声（外から見える姿 vs 内側の感覚） -->
-      <!-- ===================================================== -->
-      <section id="tab-voices" class="hidden tab-fade space-y-3.5">
-        <div class="px-1">
-          <h2 class="text-sm font-bold text-slate-800">当事者の声</h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">「外から見える姿」と「内側の感覚」の対比カード集です。</p>
-        </div>
-
-        <article class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slateaccent/10 text-slateaccent">
-            朝起きること・日差し
-          </span>
-          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-            <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-            <p class="text-xs text-slate-700">晴れた気持ちのいい朝なのに、カーテンを閉め切って布団から出てこない。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              外が晴れていても、日の光が眩しすぎて苦痛に感じ、カーテンを閉めずにいられない。体が鉛のように重くて、起き上がれずに寝込んでしまう。
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slateaccent/10 text-slateaccent">
-            言葉の受け止め方
-          </span>
-          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-            <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-            <p class="text-xs text-slate-700">応援したのに、急に暗い顔になったり黙り込んだりする。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              すでに今日を生きるだけで精一杯頑張っているのに、「がんばってね」と言われると「まだ足りないの？」「何をどう頑張ればいいの？」と戸惑い、苦しくなってしまう。
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slateaccent/10 text-slateaccent">
-            会話・音・理解
-          </span>
-          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-            <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-            <p class="text-xs text-slate-700">話しかけても反応が鈍く、話を聞いていないように見える。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              周りの音がうるさく感じられたり、聞こえているのに頭の中で言葉の意味に変わらなくて戸惑ってしまう。相手を無視したいわけじゃないのに、すぐには理解できない。
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slateaccent/10 text-slateaccent">
-            食事・食欲
-          </span>
-          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-            <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-            <p class="text-xs text-slate-700">せっかく作った食事や好きな食べ物でも、ほとんど手をつけずに残してしまう。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              食欲がなく、美味しそうなご飯を見ても食べる気力が湧かない。口に入れても味がせず、砂を噛むように感じてしまうこともある。
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slateaccent/10 text-slateaccent">
-            本や大好きなドラマ
-          </span>
-          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200/70">
-            <div class="text-[10px] font-bold text-slate-500 mb-0.5">外から見える姿</div>
-            <p class="text-xs text-slate-700">休んでいるなら好きな本を読んだり、ドラマを見たりして過ごせばいいのにと思う。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[10px] font-bold text-slateaccent mb-0.5">内側の感覚</div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              同じ行を何度も目で追うだけで文字が滑って、本が読めない。大好きだったドラマでさえストーリーが追えず、見ていても疲れてしまう。
-            </p>
-          </div>
-        </article>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- タブ4：寄り添いヒント -->
-      <!-- ===================================================== -->
-      <section id="tab-hints" class="hidden tab-fade space-y-3.5">
-        <div class="px-1">
-          <h2 class="text-sm font-bold text-slate-800">寄り添いヒント</h2>
-          <p class="text-[11px] text-slate-500 mt-0.5">「避けたい声かけ」と「負担になりにくい声かけ」の比較です。</p>
-        </div>
-
-        <!-- 比較カード1 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-100">
-            <div class="text-[11px] font-bold text-rose-700 mb-0.5">× 避けたい声かけ</div>
-            <p class="text-xs text-slate-700">「頑張って！」「もっと前向きに考えよう」</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[11px] font-bold text-slateaccent mb-0.5">○ 負担になりにくい声かけ</div>
-            <p class="text-xs text-slate-700">「今日はゆっくり休んでね」「そばにいるよ」「何も話さなくて大丈夫」</p>
-          </div>
-          <p class="text-[11px] text-slate-600 px-1 leading-relaxed">
-            ※当事者はすでに、今日を生きるだけで精一杯頑張っています。「何をどう頑張ればいいの？」と追い詰めない言葉が安心につながります。
-          </p>
-        </div>
-
-        <!-- 比較カード2 -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-2.5">
-          <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-100">
-            <div class="text-[11px] font-bold text-rose-700 mb-0.5">× 避けたい声かけ</div>
-            <p class="text-xs text-slate-700">「何でもいいよ、好きなものを選んで」</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slateaccent/10 border border-slateaccent/20">
-            <div class="text-[11px] font-bold text-slateaccent mb-0.5">○ 負担になりにくい声かけ</div>
-            <p class="text-xs text-slate-700">「お茶かスープ、どっちがいい？」「今は決めなくても大丈夫だよ」</p>
-          </div>
-        </div>
-
-        <!-- 周囲の人にできる3つのサポート -->
-        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-sm space-y-3">
-          <h3 class="text-xs font-bold text-slate-800">周囲の人にできる3つのサポート</h3>
-          <div class="flex gap-3 items-start">
-            <span class="w-6 h-6 rounded-full bg-slateaccent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <div>
-              <div class="text-xs font-bold text-slate-800">選択肢をシンプルにする</div>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">「どうしたい？」ではなく「AかBなら？」と選ぶ負担を減らします。</p>
-            </div>
-          </div>
-          <div class="flex gap-3 items-start">
-            <span class="w-6 h-6 rounded-full bg-slateaccent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <div>
-              <div class="text-xs font-bold text-slate-800">返信や行動を急かさない</div>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">「返信は不要だよ」「気が向いたときでいいよ」と逃げ道を用意します。</p>
-            </div>
-          </div>
-          <div class="flex gap-3 items-start">
-            <span class="w-6 h-6 rounded-full bg-slateaccent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <div>
-              <div class="text-xs font-bold text-slate-800">解決しようとせず、ただそばにいる</div>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">アドバイスよりも「つらいんだね」と存在を受け止めることが安心感につながります。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- 2. 下部固定ナビゲーションバー（4タブ） -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white/95 backdrop-blur-md border-t border-stone-200/80 px-2 pb-[env(safe-area-inset-bottom)]">
-      <div class="grid grid-cols-4">
-        <button type="button" data-tab="experience" class="nav-btn relative py-2.5 flex flex-col items-center gap-1 text-slateaccent font-semibold">
-          <span class="nav-indicator absolute top-0 left-1/2 -translate-x-1/2 w-10 h-0.5 rounded-full bg-slateaccent"></span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="3" />
-            <path d="M10 9l5 3-5 3V9z" />
-          </svg>
-          <span class="text-[10px]">シーン別体験</span>
-        </button>
-
-        <button type="button" data-tab="compare" class="nav-btn relative py-2.5 flex flex-col items-center gap-1 text-slate-400 font-medium">
-          <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-0.5 rounded-full bg-slateaccent"></span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="8" height="16" rx="2" />
-            <rect x="13" y="4" width="8" height="16" rx="2" />
-          </svg>
-          <span class="text-[10px]">フィルター比較</span>
-        </button>
-
-        <button type="button" data-tab="voices" class="nav-btn relative py-2.5 flex flex-col items-center gap-1 text-slate-400 font-medium">
-          <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-0.5 rounded-full bg-slateaccent"></span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
-          <span class="text-[10px]">当事者の声</span>
-        </button>
-
-        <button type="button" data-tab="hints" class="nav-btn relative py-2.5 flex flex-col items-center gap-1 text-slate-400 font-medium">
-          <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-0.5 rounded-full bg-slateaccent"></span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
-          <span class="text-[10px]">寄り添いヒント</span>
-        </button>
-      </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="experience" role="tab">シーン別体験</button>
+      <button class="tab-btn" data-tab="compare" role="tab">フィルター比較</button>
+      <button class="tab-btn" data-tab="voices" role="tab">当事者の声</button>
+      <button class="tab-btn" data-tab="tips" role="tab">寄り添いヒント</button>
     </nav>
+
+    <!-- Tab 1: シーン別体験 -->
+    <section id="tab-experience" class="tab-panel active">
+      <div class="scene-selector">
+        <button class="scene-pill active" data-scene="1">1. 世界の色彩と重さ</button>
+        <button class="scene-pill" data-scene="2">2. 情報・言葉のフィルター</button>
+        <button class="scene-pill" data-scene="3">3. 思考の霧・ブレインフォグ</button>
+      </div>
+
+      <div class="card">
+        <div class="switch-bar">
+          <span class="switch-label active" id="label-off">通常状態</span>
+          <button class="toggle-switch" id="filter-toggle" aria-label="フィルター切り替え"></button>
+          <span class="switch-label" id="label-on">フィルターON</span>
+        </div>
+
+        <!-- Scene 1 Stage -->
+        <div id="scene-1" class="scene-content">
+          <div class="stage-wrapper" id="stage-1">
+            <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+              <!-- Room Background -->
+              <rect width="600" height="340" fill="#F7EFE2" class="desaturate-target"/>
+              <rect y="255" width="600" height="85" fill="#DECBB5" class="desaturate-target"/>
+
+              <!-- Window -->
+              <rect x="65" y="45" width="170" height="150" fill="#CBE7F8" stroke="#8A7662" stroke-width="6" class="normal-only"/>
+              <circle cx="190" cy="88" r="24" fill="#FFD966" class="normal-only"/>
+              <line x1="150" y1="45" x2="150" y2="195" stroke="#8A7662" stroke-width="4" class="normal-only"/>
+              <line x1="65" y1="120" x2="235" y2="120" stroke="#8A7662" stroke-width="4" class="normal-only"/>
+
+              <!-- Closed Curtains (Filter ON) -->
+              <g class="filter-only">
+                <rect x="65" y="45" width="170" height="150" fill="#FFFFFF"/>
+                <rect x="55" y="38" width="90" height="172" rx="4" fill="#465359"/>
+                <rect x="152" y="38" width="93" height="172" rx="4" fill="#3F4B51"/>
+                <!-- Curtain folds -->
+                <line x1="80" y1="42" x2="80" y2="206" stroke="#364147" stroke-width="3"/>
+                <line x1="112" y1="42" x2="112" y2="206" stroke="#364147" stroke-width="3"/>
+                <line x1="184" y1="42" x2="184" y2="206" stroke="#323C41" stroke-width="3"/>
+                <line x1="216" y1="42" x2="216" y2="206" stroke="#323C41" stroke-width="3"/>
+                <!-- Sharp Glare Light leaking through gap -->
+                <polygon points="145,45 152,45 170,280 120,280" fill="#FFFFFF" opacity="0.55"/>
+                <line x1="148.5" y1="45" x2="148.5" y2="205" stroke="#FFFFFF" stroke-width="4"/>
+              </g>
+
+              <!-- Normal State: Sitting Person smiling -->
+              <g class="normal-only">
+                <!-- Chair -->
+                <rect x="330" y="195" width="80" height="16" rx="4" fill="#9E7B56"/>
+                <rect x="398" y="135" width="12" height="125" rx="3" fill="#9E7B56"/>
+                <rect x="336" y="211" width="10" height="49" fill="#826344"/>
+                <!-- Person -->
+                <circle cx="368" cy="148" r="24" fill="#F6D0B1"/>
+                <!-- Hair -->
+                <path d="M344 146 C344 124, 392 124, 392 146 C384 134, 352 134, 344 146 Z" fill="#4B3E37"/>
+                <!-- Smile Face -->
+                <circle cx="360" cy="148" r="2.5" fill="#333"/>
+                <circle cx="376" cy="148" r="2.5" fill="#333"/>
+                <path d="M361 157 Q368 164 375 157" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Body -->
+                <rect x="348" y="172" width="40" height="42" rx="14" fill="#5C8396"/>
+                <!-- Mug -->
+                <rect x="315" y="182" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#5C8396" stroke-width="2"/>
+                <text x="368" y="108" font-size="14" fill="#5C8396" text-anchor="middle" font-weight="bold">朝の光が心地いい</text>
+              </g>
+
+              <!-- Filter ON: Person lying in bed/futon under gravity arrows -->
+              <g class="filter-only">
+                <!-- Gravity Arrows -->
+                <g fill="#3A6073" opacity="0.72">
+                  <path d="M330 85 L330 140 M318 128 L330 142 L342 128" stroke="#3A6073" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M400 70 L400 135 M388 123 L400 137 L412 123" stroke="#3A6073" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M470 90 L470 145 M458 133 L470 147 L482 133" stroke="#3A6073" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <!-- Futon / Bed -->
+                <rect x="275" y="232" width="265" height="32" rx="8" fill="#5E6B73"/>
+                <rect x="285" y="218" width="52" height="22" rx="6" fill="#C9D1D5"/>
+                <!-- Person Head on Pillow -->
+                <circle cx="315" cy="212" r="21" fill="#E3C7B0"/>
+                <path d="M294 210 C294 190, 336 190, 336 210 C328 198, 302 198, 294 210 Z" fill="#3B3532"/>
+                <!-- Sad / Exhausted Face -->
+                <line x1="304" y1="210" x2="311" y2="213" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                <line x1="319" y1="213" x2="326" y2="210" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                <path d="M308 223 Q315 218 322 223" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                <!-- Heavy Blanket -->
+                <path d="M332 196 C380 185, 485 185, 535 212 L535 256 L332 256 Z" fill="#465760"/>
+                <text x="415" y="56" font-size="13" fill="#3A6073" text-anchor="middle" font-weight="bold">体が鉛のように重い…</text>
+              </g>
+            </svg>
+
+            <button class="hotspot" style="left: 25%; top: 38%;" data-scene="1" data-title="遮光カーテンと光の苦痛" data-text="外が晴れていても、日の光が眩しすぎて刺さるように苦痛に感じます。明るい世界と自分が切り離されたみたいで、カーテンを閉めずにいられません。">＋</button>
+            <button class="hotspot" style="left: 68%; top: 44%;" data-scene="1" data-title="重力の矢印と寝込み" data-text="「怠けている」のではなく、目に見えない重力で布団に押し付けられているような感覚です。起き上がること自体に全力を使ってしまいます。">＋</button>
+          </div>
+          <div class="voice-box">
+            <div class="voice-box-title" id="vb-title-1">ヒント</div>
+            <div class="voice-box-text" id="vb-text-1">上のスイッチを「フィルターON」にして、イラスト上の「＋」をタップしてみてください。</div>
+          </div>
+        </div>
+
+        <!-- Scene 2 Stage -->
+        <div id="scene-2" class="scene-content" style="display: none;">
+          <div class="stage-wrapper" id="stage-2">
+            <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="340" fill="#F2F6F8" class="desaturate-target"/>
+              <!-- Left Speaker Bubble (Normal) -->
+              <g class="normal-only">
+                <rect x="65" y="55" width="210" height="68" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
+                <text x="170" y="94" font-size="16" fill="#2C3539" text-anchor="middle" font-weight="bold">「無理せず頑張ってね！」</text>
+                <rect x="315" y="55" width="220" height="68" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
+                <text x="425" y="94" font-size="16" fill="#2C3539" text-anchor="middle" font-weight="bold">「気分転換に出かけようよ」</text>
+              </g>
+
+              <!-- Filter ON Distorted Bubbles -->
+              <g class="filter-only">
+                <polygon points="58,52 280,45 272,130 62,124" fill="#3A474E"/>
+                <text x="169" y="84" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">「今のままじゃダメだ…」</text>
+                <text x="169" y="106" font-size="12.5" fill="#D2DEE4" text-anchor="middle">何をどう頑張ればいいの？</text>
+
+                <polygon points="315,48 540,56 534,132 322,126" fill="#3A474E"/>
+                <text x="428" y="84" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">「楽しめない自分が悪い」</text>
+                <text x="428" y="106" font-size="12.5" fill="#D2DEE4" text-anchor="middle">誘いに応えられず罪悪感…</text>
+
+                <!-- Arrows pushing down -->
+                <path d="M170 136 L250 175" stroke="#5C6B73" stroke-width="2.5" stroke-dasharray="5,4"/>
+                <path d="M425 136 L350 175" stroke="#5C6B73" stroke-width="2.5" stroke-dasharray="5,4"/>
+              </g>
+
+              <!-- Person Center -->
+              <g>
+                <circle cx="300" cy="215" r="34" fill="#F6D0B1" class="desaturate-target"/>
+                <path d="M266 212 C266 178, 334 178, 334 212 C322 194, 278 194, 266 212 Z" fill="#4B3E37"/>
+                <path d="M260 256 C260 245, 340 245, 340 256 L352 340 L248 340 Z" fill="#5C8396" class="desaturate-target"/>
+
+                <!-- Normal Smile -->
+                <g class="normal-only">
+                  <circle cx="288" cy="215" r="3.2" fill="#333"/>
+                  <circle cx="312" cy="215" r="3.2" fill="#333"/>
+                  <path d="M289 229 Q300 238 311 229" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <!-- Sad / Overwhelmed -->
+                <g class="filter-only">
+                  <line x1="281" y1="212" x2="293" y2="217" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="307" y1="217" x2="319" y2="212" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M290 233 Q300 225 310 233" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <g class="filter-only">
+                <rect x="145" y="282" width="310" height="36" rx="18" fill="#3A6073"/>
+                <text x="300" y="305" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">当事者はすでに、今日を生きるだけで精一杯頑張っています</text>
+              </g>
+            </svg>
+
+            <!-- Hotspots positioned cleanly outside speech bubble text -->
+            <button class="hotspot" style="left: 7%; top: 26%;" data-scene="2" data-title="励ましの重さ" data-text="善意の「頑張って」でも、「今のままじゃダメだ」「何をどう頑張ればいいの？」と自分を追い込む言葉に聞こえてしまいます。当事者はすでに精一杯頑張っています。">＋</button>
+            <button class="hotspot" style="left: 93%; top: 26%;" data-scene="2" data-title="誘いへの罪悪感" data-text="気分転換の誘いを断るたびに「相手をガッカリさせた」「応えられない自分が悪い」と、強い罪悪感が積み重なってしまいます。">＋</button>
+          </div>
+          <div class="voice-box">
+            <div class="voice-box-title" id="vb-title-2">ヒント</div>
+            <div class="voice-box-text" id="vb-text-2">フィルターONにすると、吹き出しの言葉がどう受け止められてしまうかが見えてきます。</div>
+          </div>
+        </div>
+
+        <!-- Scene 3 Stage -->
+        <div id="scene-3" class="scene-content" style="display: none;">
+          <div class="stage-wrapper" id="stage-3">
+            <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="340" fill="#F5F3EE" class="desaturate-target"/>
+
+              <!-- Organized Item Cards around Center Person -->
+              <!-- Top Left: Food / Loss of Appetite -->
+              <rect x="40" y="42" width="150" height="84" rx="12" fill="#FFFFFF" stroke="#D5CFC5" stroke-width="2" class="desaturate-target"/>
+              <circle cx="85" cy="84" r="22" fill="#FDE8D7" stroke="#E0A97E" stroke-width="2" class="desaturate-target"/>
+              <circle cx="85" cy="84" r="12" fill="#F29E4C" class="normal-only"/>
+              <circle cx="85" cy="84" r="12" fill="#B5B5B5" class="filter-only"/>
+              <text x="144" y="79" font-size="13" fill="#2C3539" text-anchor="middle" font-weight="bold">ごはん</text>
+              <text x="144" y="99" font-size="11" fill="#5A6B73" text-anchor="middle" class="normal-only">おいしそう</text>
+              <text x="144" y="99" font-size="11" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">食欲がない</text>
+
+              <!-- Top Right: Sound / Hearing -->
+              <rect x="410" y="42" width="150" height="84" rx="12" fill="#FFFFFF" stroke="#D5CFC5" stroke-width="2" class="desaturate-target"/>
+              <path d="M435 84 Q445 64 455 84 T475 84" fill="none" stroke="#5C8396" stroke-width="2.5" class="normal-only"/>
+              <path d="M430 84 L438 62 L446 106 L454 58 L462 110 L470 72 L478 84" fill="none" stroke="#A94442" stroke-width="2.8" class="filter-only"/>
+              <text x="515" y="79" font-size="13" fill="#2C3539" text-anchor="middle" font-weight="bold">音・会話</text>
+              <text x="515" y="99" font-size="11" fill="#5A6B73" text-anchor="middle" class="normal-only">聞き取れる</text>
+              <text x="515" y="99" font-size="11" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">うるさい・不明</text>
+
+              <!-- Bottom Left: Book -->
+              <rect x="40" y="210" width="150" height="84" rx="12" fill="#FFFFFF" stroke="#D5CFC5" stroke-width="2" class="desaturate-target"/>
+              <rect x="58" y="232" width="38" height="44" rx="4" fill="#5C8396" class="desaturate-target"/>
+              <line x1="66" y1="244" x2="88" y2="244" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="66" y1="254" x2="88" y2="254" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="66" y1="264" x2="82" y2="264" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="140" y="247" font-size="13" fill="#2C3539" text-anchor="middle" font-weight="bold">本・活字</text>
+              <text x="140" y="267" font-size="11" fill="#5A6B73" text-anchor="middle" class="normal-only">楽しく読める</text>
+              <text x="140" y="267" font-size="11" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">頭に入らない</text>
+
+              <!-- Bottom Right: TV / Drama -->
+              <rect x="410" y="210" width="150" height="84" rx="12" fill="#FFFFFF" stroke="#D5CFC5" stroke-width="2" class="desaturate-target"/>
+              <rect x="428" y="234" width="46" height="34" rx="4" fill="#3A6073" class="desaturate-target"/>
+              <rect x="433" y="239" width="36" height="24" rx="2" fill="#A9D2E8" class="normal-only"/>
+              <rect x="433" y="239" width="36" height="24" rx="2" fill="#7D8A91" class="filter-only"/>
+              <text x="515" y="247" font-size="13" fill="#2C3539" text-anchor="middle" font-weight="bold">ドラマ・TV</text>
+              <text x="515" y="267" font-size="11" fill="#5A6B73" text-anchor="middle" class="normal-only">楽しみな時間</text>
+              <text x="515" y="267" font-size="11" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">追えず疲れる</text>
+
+              <!-- Center Person -->
+              <g>
+                <circle cx="300" cy="158" r="38" fill="#F6D0B1" class="desaturate-target"/>
+                <path d="M262 154 C262 118, 338 118, 338 154 C324 134, 276 134, 262 154 Z" fill="#4B3E37"/>
+                <path d="M254 205 C254 192, 346 192, 346 205 L360 300 L240 300 Z" fill="#5C8396" class="desaturate-target"/>
+
+                <!-- Normal Smile -->
+                <g class="normal-only">
+                  <circle cx="286" cy="158" r="3.5" fill="#333"/>
+                  <circle cx="314" cy="158" r="3.5" fill="#333"/>
+                  <path d="M287 173 Q300 183 313 173" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <!-- Filter ON: Troubled / Exhausted -->
+                <g class="filter-only">
+                  <line x1="278" y1="155" x2="292" y2="160" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="308" y1="160" x2="322" y2="155" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M288 176 Q300 168 312 176" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- Fog Overlay (Filter ON) -->
+              <g class="filter-only" opacity="0.32" pointer-events="none">
+                <ellipse cx="300" cy="170" rx="220" ry="120" fill="#DDE4E8"/>
+                <ellipse cx="220" cy="120" rx="140" ry="70" fill="#FFFFFF"/>
+                <ellipse cx="390" cy="220" rx="150" ry="75" fill="#FFFFFF"/>
+              </g>
+            </svg>
+
+            <button class="hotspot" style="left: 19%; top: 13%;" data-scene="3" data-title="食欲がない" data-text="何を見ても食べる気が湧かなかったり、味が砂のように感じられたりします。「少しでも食べて」と急かされるのがつらいときもあります。">＋</button>
+            <button class="hotspot" style="left: 81%; top: 13%;" data-scene="3" data-title="音への過敏さ・理解の霧" data-text="周りの生活音や話し声がうるさく刺さるように感じられる一方、言葉自体は聞こえているのに意味が頭に入ってこず戸惑ってしまいます。">＋</button>
+            <button class="hotspot" style="left: 19%; top: 62%;" data-scene="3" data-title="本が読めない" data-text="文字を目で追っても滑ってしまい、同じ行を何度も読み返しても内容が理解できません。以前は好きだった読書すら負担になります。">＋</button>
+            <button class="hotspot" style="left: 81%; top: 62%;" data-scene="3" data-title="大好きだったドラマも見れない" data-text="ストーリーを追う集中力や感情を動かす余力がなく、大好きだった作品を見ても疲れてしまい途中で止めてしまいます。">＋</button>
+          </div>
+          <div class="voice-box">
+            <div class="voice-box-title" id="vb-title-3">ヒント</div>
+            <div class="voice-box-text" id="vb-text-3">フィルターONで思考の霧がかかります。4つの「＋」をタップしてそれぞれの症状を確認できます。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: フィルター比較 -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="card">
+        <div class="compare-grid">
+          <div class="compare-item">
+            <h3>1. 世界の色彩と重さ</h3>
+            <div class="compare-cols">
+              <div class="compare-col">
+                <strong>通常状態</strong>
+                朝の光が心地よく、椅子に座って穏やかに一日のスタートを切れる感覚。
+              </div>
+              <div class="compare-col on">
+                <strong>フィルターON</strong>
+                日の光が眩しすぎて苦痛なためカーテンを閉め切り、目に見えない重力で布団に押し付けられて起き上がれない。
+              </div>
+            </div>
+          </div>
+          <div class="compare-item">
+            <h3>2. 情報・言葉のフィルター</h3>
+            <div class="compare-cols">
+              <div class="compare-col">
+                <strong>通常状態</strong>
+                「頑張ってね」「出かけようよ」といった周囲の言葉を、温かい励ましとしてそのまま受け取れる。
+              </div>
+              <div class="compare-col on">
+                <strong>フィルターON</strong>
+                「今のままじゃダメだ」「何をどう頑張ればいいの？」と響き、誘いを断るたびに罪悪感が積み重なる。当事者はすでに精一杯頑張っている。
+              </div>
+            </div>
+          </div>
+          <div class="compare-item">
+            <h3>3. 思考の霧・ブレインフォグ</h3>
+            <div class="compare-cols">
+              <div class="compare-col">
+                <strong>通常状態</strong>
+                食事を楽しみ、会話の意味を理解し、本やドラマを気楽に楽しむことができる。
+              </div>
+              <div class="compare-col on">
+                <strong>フィルターON</strong>
+                食欲が湧かず、周囲の音がうるさく刺さり、聞こえても意味が入らない。本が読めず、大好きだったドラマも見れなくなる。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 当事者の声 -->
+    <section id="tab-voices" class="tab-panel">
+      <div class="card">
+        <div class="filter-chips" id="voice-filters">
+          <button class="chip active" data-cat="all">すべて</button>
+          <button class="chip" data-cat="body">身体・光・音</button>
+          <button class="chip" data-cat="mind">思考・日常</button>
+          <button class="chip" data-cat="word">言葉・人間関係</button>
+        </div>
+        <div class="voices-list" id="voices-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 寄り添いヒント -->
+    <section id="tab-tips" class="tab-panel">
+      <div class="card">
+        <div class="tips-section">
+          <h2>基本の3つの姿勢</h2>
+          <div class="pillar-grid">
+            <div class="pillar-card">
+              <span class="num">1</span>
+              <h3>すでに頑張っていると知る</h3>
+              <p>外から動いていないように見えても、当事者は今日を生きるだけで全力を使っています。</p>
+            </div>
+            <div class="pillar-card">
+              <span class="num">2</span>
+              <h3>解決より「共感・安心」</h3>
+              <p>アドバイスや励ましで背中を押すより、そのままの状態を受け止めることが支えになります。</p>
+            </div>
+            <div class="pillar-card">
+              <span class="num">3</span>
+              <h3>回復の波を待つ</h3>
+              <p>良い日と悪い日を行き来しながら少しずつ進みます。焦らず見守る距離感が大切です。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tips-section">
+          <h2>言い換え辞典（7組）</h2>
+          <div class="reframe-table">
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ 頑張ってね</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 今はゆっくり休んでね</div>
+            </div>
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ もっと外に出たほうがいいよ</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 カーテン閉めたままでも大丈夫だよ</div>
+            </div>
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ どうして返事くれないの？</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 返信はいらないから、気が向いたときにね</div>
+            </div>
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ せっかく作ったから食べて</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 食べられる分だけで大丈夫だよ</div>
+            </div>
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ みんな辛いんだから</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 今、とてもしんどいんだね</div>
+            </div>
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ ドラマでも見て気分転換したら？</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 何もせず横になっているだけでもいいよ</div>
+            </div>
+            <div class="reframe-row">
+              <div class="reframe-ng">✕ 早く治さないとね</div>
+              <div class="reframe-arrow">→</div>
+              <div class="reframe-ok">〇 あなたのペースでいいからね</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tips-section">
+          <h2>日常のシーン別・サポート例</h2>
+          <div class="support-list">
+            <div class="support-item">
+              <strong>音・光への配慮</strong>
+              部屋の照明を少し落とす、テレビや生活音を控えめにする、カーテンを閉めていても無理に開けない。
+            </div>
+            <div class="support-item">
+              <strong>食事のサポート</strong>
+              「何を食べたい？」と聞くのが負担なときは、ゼリー飲料や温かいスープなど、負担の少ない選択肢をそっと用意する。
+            </div>
+            <div class="support-item">
+              <strong>連絡のとり方</strong>
+              質問攻めにせず、「返信は不要だよ」「いつでもいいよ」と一言添えるだけで心理的な負担が大きく下がります。
+            </div>
+          </div>
+        </div>
+
+        <div class="supporter-note">
+          <strong>支えるあなた自身へ：</strong>
+          身近な人の不調を支えることも、とてもエネルギーを使います。あなた自身が疲れてしまったときは、無理に一人で抱え込まず、相談窓口や周囲の力も借りて休んでください。
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ココロのフィルター体験 — 理解と優しさの小さなきっかけに
+    </footer>
   </div>
 
   <script>
-    (function () {
-      'use strict';
+    const voicesData = [
+      { cat: "body", icon: "🪟", label: "身体・光・音", quote: "晴れているのに、日の光が眩しすぎて苦痛。", desc: "明るい世界と自分が切り離されたように感じ、カーテンを閉めずにいられません。" },
+      { cat: "body", icon: "🛌", label: "身体・光・音", quote: "体が鉛のように重くて起き上がれない。", desc: "怠けているのではなく、重力で布団に押し付けられているような疲労感があります。" },
+      { cat: "body", icon: "🔊", label: "身体・光・音", quote: "周りの生活音や話し声がうるさく刺さる。", desc: "普段なら気にならないテレビの音や足音でさえ、脳に強く響いて消耗します。" },
+      { cat: "body", icon: "🍽️", label: "身体・光・音", quote: "食欲がなく、何を食べても味がしない。", desc: "空腹を感じにくくなり、食べること自体が大きな作業に感じられます。" },
+      { cat: "mind", icon: "📖", label: "思考・日常", quote: "本が読めない。文字が滑って頭に入らない。", desc: "同じ行を何度も目で追っても意味が繋がらず、途中で諦めてしまいます。" },
+      { cat: "mind", icon: "📺", label: "思考・日常", quote: "大好きだったドラマも見れなくなった。", desc: "ストーリーを追う集中力や感情を動かす余力がなく、見るだけで疲れてしまいます。" },
+      { cat: "mind", icon: "🌫️", label: "思考・日常", quote: "聞こえているのに意味が理解できず戸惑う。", desc: "音としては届いていても、思考の霧で言葉の意味に変換できません。" },
+      { cat: "word", icon: "💬", label: "言葉・人間関係", quote: "「頑張って」で、何をどう頑張ればいいの？と思ってしまう。", desc: "すでに今日を生きるだけで精一杯頑張っているため、責められたように響きます。" },
+      { cat: "word", icon: "📩", label: "言葉・人間関係", quote: "LINE一通返すのに何時間も悩んでしまう。", desc: "たった数文字打つだけでも、気力と体力を大きく消耗してしまいます。" },
+      { cat: "word", icon: "🌊", label: "言葉・人間関係", quote: "少し動けた翌日に動けなくなると罪悪感がある。", desc: "回復には波があります。できた日とできない日の落差に自分で落ち込みがちです。" }
+    ];
 
-      // シーンごとのメタデータ・ホットスポット定義
-      const sceneMeta = [
-        {
-          title: '1. 世界の色彩と重さ（朝の寝室）',
-          subtitle: '下のスイッチで「見えている世界」を切り替えられます',
-          hotspots: [
-            { x: 46, y: 31, text: '体が鉛のように重くて、起き上がれない。' },
-            { x: 22, y: 31, text: '外が晴れていても、日の光が眩しすぎて苦痛に感じる。明るい世界と自分が切り離されたみたいで、しんどい。カーテンを閉めずにいられない。' }
-          ]
-        },
-        {
-          title: '2. 情報・言葉のフィルター（励ましの言葉）',
-          subtitle: '優しい言葉が、心のレンズで違う意味に変わります',
-          hotspots: [
-            { x: 52, y: 88, text: '悪気がないのは分かっているのに、分厚いレンズが言葉を歪めてしまう。' },
-            { x: 92, y: 15, text: '励ましが『今のままじゃダメだ』と聞こえてしまい、『何をどう頑張ればいいの？』と戸惑ってしまう。' },
-            { x: 92, y: 88, text: '当事者はすでに、今日を生きるだけで精一杯頑張っています。' }
-          ]
-        },
-        {
-          title: '3. 思考の霧・ブレインフォグ',
-          subtitle: '選択肢や音が霧に包まれ、思考が絡まってしまいます',
-          hotspots: [
-            { x: 21, y: 10, text: '食欲がない。ご飯を見ても食べる気が湧かない。' },
-            { x: 79, y: 10, text: '今日着る服を決めるだけでも、頭の中が霧でいっぱいで選べない。' },
-            { x: 18, y: 88, text: '周りの音がうるさく感じられる。言葉が聞こえているのに意味が理解できずに戸惑ってしまう。' },
-            { x: 82, y: 88, text: '本が読めない（文字が滑って頭に入らない）。大好きだったドラマも見れない。' }
-          ]
-        }
-      ];
-
-      let currentScene = 0;
-      let isFilterOn = false;
-
-      const toggleBtn = document.getElementById('filter-toggle');
-      const thumbIcon = document.getElementById('thumb-icon');
-      const labelOff = document.getElementById('label-off');
-      const labelOn = document.getElementById('label-on');
-      const stateBadge = document.getElementById('state-badge');
-      const sceneTitleEl = document.getElementById('scene-title');
-      const sceneSubtitleEl = document.getElementById('scene-subtitle');
-      const hotspotsLayer = document.getElementById('hotspots-layer');
-      const hotspotHint = document.getElementById('hotspot-hint');
-      const voicePopup = document.getElementById('voice-popup');
-      const voicePopupText = document.getElementById('voice-popup-text');
-
-      // 安全にスタイルを更新するヘルパー関数
-      function setStyle(id, prop, value) {
-        const el = document.getElementById(id);
-        if (el) {
-          el.style[prop] = value;
-        }
-      }
-
-      // ホットスポットを生成
-      function renderHotspots() {
-        if (!hotspotsLayer) return;
-        hotspotsLayer.innerHTML = '';
-        const spots = sceneMeta[currentScene].hotspots;
-
-        spots.forEach((spot) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'hotspot-btn w-7 h-7 rounded-full bg-slateaccent text-white text-sm font-bold flex items-center justify-center shadow-md pointer-events-auto border-2 border-white';
-          btn.style.left = `${spot.x}%`;
-          btn.style.top = `${spot.y}%`;
-          btn.style.opacity = isFilterOn ? '1' : '0';
-          btn.style.pointerEvents = isFilterOn ? 'auto' : 'none';
-          btn.textContent = '＋';
-          btn.setAttribute('aria-label', '当事者の心の中のつぶやきを表示');
-          btn.addEventListener('click', () => {
-            if (voicePopupText && voicePopup) {
-              voicePopupText.textContent = `「${spot.text}」`;
-              voicePopup.classList.remove('hidden');
-            }
-          });
-          hotspotsLayer.appendChild(btn);
-        });
-      }
-
-      // トグル状態（ON/OFF）に応じてSVGとUIを更新
-      function applyFilterState(on) {
-        isFilterOn = Boolean(on);
-
-        if (toggleBtn) toggleBtn.setAttribute('aria-checked', String(isFilterOn));
-        if (thumbIcon) {
-          thumbIcon.textContent = isFilterOn ? 'ON' : 'OFF';
-          thumbIcon.className = isFilterOn
-            ? 'text-[11px] font-bold text-slateaccent'
-            : 'text-[11px] font-bold text-slate-500';
-        }
-
-        if (labelOff) {
-          labelOff.className = isFilterOn
-            ? 'text-xs font-medium text-slate-400 transition-colors cursor-pointer'
-            : 'text-xs font-bold text-slate-800 transition-colors cursor-pointer';
-        }
-        if (labelOn) {
-          labelOn.className = isFilterOn
-            ? 'text-xs font-bold text-slateaccent transition-colors cursor-pointer'
-            : 'text-xs font-medium text-slate-400 transition-colors cursor-pointer';
-        }
-
-        if (stateBadge) {
-          stateBadge.textContent = isFilterOn ? 'フィルターON' : '通常';
-          stateBadge.className = isFilterOn
-            ? 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-slateaccent text-white flex-shrink-0 transition-colors'
-            : 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 flex-shrink-0 transition-colors';
-        }
-
-        // SVGエフェクトの切り替え
-        if (currentScene === 0) {
-          setStyle('s0-world', 'filter', isFilterOn ? 'grayscale(0.92) brightness(0.74)' : 'none');
-          setStyle('s0-sun', 'opacity', isFilterOn ? '0' : '1');
-          setStyle('s0-tint', 'opacity', isFilterOn ? '0.38' : '0');
-          setStyle('s0-closed-curtains', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s0-swirl', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s0-arrows', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s0-person-normal', 'opacity', isFilterOn ? '0' : '1');
-          setStyle('s0-person-bedridden', 'opacity', isFilterOn ? '1' : '0');
-        } else if (currentScene === 1) {
-          setStyle('s1-world', 'filter', isFilterOn ? 'grayscale(0.85) brightness(0.82)' : 'none');
-          setStyle('s1-bubbles', 'opacity', isFilterOn ? '0.05' : '1');
-          setStyle('s1-tint', 'opacity', isFilterOn ? '0.28' : '0');
-          setStyle('s1-lens', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s1-spiky', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s1-face-normal', 'opacity', isFilterOn ? '0' : '1');
-          setStyle('s1-face-sad', 'opacity', isFilterOn ? '1' : '0');
-        } else if (currentScene === 2) {
-          setStyle('s2-world', 'filter', isFilterOn ? 'grayscale(0.75) blur(1.2px)' : 'none');
-          setStyle('s2-clean-arrows', 'opacity', isFilterOn ? '0' : '1');
-          setStyle('s2-fog', 'opacity', isFilterOn ? '0.88' : '0');
-          setStyle('s2-tangle', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s2-noise-waves', 'opacity', isFilterOn ? '1' : '0');
-          setStyle('s2-face-normal', 'opacity', isFilterOn ? '0' : '1');
-          setStyle('s2-face-sad', 'opacity', isFilterOn ? '1' : '0');
-        }
-
-        // ホットスポット表示更新
-        if (hotspotsLayer) {
-          hotspotsLayer.querySelectorAll('.hotspot-btn').forEach((btn) => {
-            btn.style.opacity = isFilterOn ? '1' : '0';
-            btn.style.pointerEvents = isFilterOn ? 'auto' : 'none';
-          });
-        }
-
-        if (hotspotHint) {
-          hotspotHint.innerHTML = isFilterOn
-            ? 'イラスト上の<span class="font-bold text-slateaccent">「＋」</span>をタップすると心の中のつぶやきが見られます'
-            : 'スイッチを<span class="font-bold text-slateaccent">ON</span>にすると、世界の見え方が一瞬で変わります';
-        }
-
-        if (!isFilterOn && voicePopup) {
-          voicePopup.classList.add('hidden');
-        }
-      }
-
-      // シーン切り替え
-      function switchScene(index) {
-        currentScene = index;
-        if (sceneTitleEl) sceneTitleEl.textContent = sceneMeta[index].title;
-        if (sceneSubtitleEl) sceneSubtitleEl.textContent = sceneMeta[index].subtitle;
-
-        [0, 1, 2].forEach((i) => {
-          const svg = document.getElementById(`svg-scene-${i}`);
-          if (svg) svg.classList.toggle('hidden', i !== index);
-        });
-
-        document.querySelectorAll('.scene-pill').forEach((pill, i) => {
-          pill.className = i === index
-            ? 'scene-pill flex-1 py-2 px-2 rounded-xl text-[11px] font-semibold transition-all bg-white text-slateaccent shadow-sm'
-            : 'scene-pill flex-1 py-2 px-2 rounded-xl text-[11px] font-medium transition-all text-slate-500 hover:text-slate-700';
-        });
-
-        if (voicePopup) voicePopup.classList.add('hidden');
-        renderHotspots();
-        applyFilterState(isFilterOn);
-      }
-
-      // イベント登録
-      if (toggleBtn) toggleBtn.addEventListener('click', () => applyFilterState(!isFilterOn));
-      if (labelOff) labelOff.addEventListener('click', () => applyFilterState(false));
-      if (labelOn) labelOn.addEventListener('click', () => applyFilterState(true));
-
-      document.querySelectorAll('.scene-pill').forEach((pill) => {
-        pill.addEventListener('click', () => switchScene(Number(pill.dataset.scene)));
+    // Main Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       });
+    });
 
-      const closePopupBtn = document.getElementById('close-voice-popup');
-      if (closePopupBtn && voicePopup) {
-        closePopupBtn.addEventListener('click', () => {
-          voicePopup.classList.add('hidden');
-        });
-      }
+    // Scene Selector
+    let currentScene = 1;
+    let isFilterOn = false;
+    const scenePills = document.querySelectorAll(".scene-pill");
+    const sceneContents = document.querySelectorAll(".scene-content");
+    const toggleBtn = document.getElementById("filter-toggle");
+    const labelOff = document.getElementById("label-off");
+    const labelOn = document.getElementById("label-on");
 
-      // 下部ナビゲーション切り替え
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          ['experience', 'compare', 'voices', 'hints'].forEach((id) => {
-            const tabEl = document.getElementById(`tab-${id}`);
-            if (tabEl) tabEl.classList.toggle('hidden', id !== target);
-          });
-
-          document.querySelectorAll('.nav-btn').forEach((b) => {
-            const isActive = b.dataset.tab === target;
-            b.classList.toggle('text-slateaccent', isActive);
-            b.classList.toggle('font-semibold', isActive);
-            b.classList.toggle('text-slate-400', !isActive);
-            b.classList.toggle('font-medium', !isActive);
-            const indicator = b.querySelector('.nav-indicator');
-            if (indicator) indicator.classList.toggle('hidden', !isActive);
-          });
-
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+    function updateFilterVisual() {
+      toggleBtn.classList.toggle("on", isFilterOn);
+      labelOff.classList.toggle("active", !isFilterOn);
+      labelOn.classList.toggle("active", isFilterOn);
+      [1, 2, 3].forEach(num => {
+        const stage = document.getElementById("stage-" + num);
+        if (stage) stage.classList.toggle("filter-on", isFilterOn);
       });
+    }
 
-      // 当事者の声：カテゴリ絞り込み
-      document.querySelectorAll('.voice-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.dataset.filter;
+    toggleBtn.addEventListener("click", () => {
+      isFilterOn = !isFilterOn;
+      updateFilterVisual();
+    });
+    labelOff.addEventListener("click", () => {
+      isFilterOn = false;
+      updateFilterVisual();
+    });
+    labelOn.addEventListener("click", () => {
+      isFilterOn = true;
+      updateFilterVisual();
+    });
 
-          document.querySelectorAll('.voice-filter-btn').forEach((b) => {
-            const isActive = b.dataset.filter === filter;
-            b.className = isActive
-              ? 'voice-filter-btn flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slateaccent text-white shadow-sm transition-colors'
-              : 'voice-filter-btn flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-stone-200/70 text-slate-600 hover:bg-stone-200 transition-colors';
-          });
-
-          document.querySelectorAll('.voice-card').forEach((card) => {
-            const match = filter === 'all' || card.dataset.category === filter;
-            card.classList.toggle('hidden', !match);
-          });
-        });
+    scenePills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        scenePills.forEach(p => p.classList.remove("active"));
+        sceneContents.forEach(c => c.style.display = "none");
+        pill.classList.add("active");
+        currentScene = pill.dataset.scene;
+        document.getElementById("scene-" + currentScene).style.display = "block";
       });
+    });
 
-      // 初期描画
-      renderHotspots();
-      applyFilterState(false);
-    })();
+    // Hotspots
+    document.querySelectorAll(".hotspot").forEach(hs => {
+      hs.addEventListener("click", () => {
+        const sc = hs.dataset.scene;
+        document.querySelectorAll(`.hotspot[data-scene="${sc}"]`).forEach(b => b.classList.remove("selected"));
+        hs.classList.add("selected");
+        document.getElementById("vb-title-" + sc).textContent = hs.dataset.title;
+        document.getElementById("vb-text-" + sc).textContent = hs.dataset.text;
+      });
+    });
+
+    // Voices Rendering
+    const voicesList = document.getElementById("voices-list");
+    function renderVoices(cat) {
+      const items = cat === "all" ? voicesData : voicesData.filter(v => v.cat === cat);
+      voicesList.innerHTML = items.map(v => `
+        <div class="voice-card">
+          <div class="voice-card-header">
+            <span class="voice-icon">${v.icon}</span>
+            <span class="voice-cat">${v.label}</span>
+          </div>
+          <div class="voice-quote">「${v.quote}」</div>
+          <div class="voice-desc">${v.desc}</div>
+        </div>
+      `).join("");
+    }
+    renderVoices("all");
+
+    document.querySelectorAll("#voice-filters .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#voice-filters .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderVoices(chip.dataset.cat);
+      });
+    });
   </script>
 </body>
 </html>
+index.html
+「index.html」を表示しています。
