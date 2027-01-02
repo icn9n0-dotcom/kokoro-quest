@@ -558,6 +558,43 @@
       font-size: 0.78rem;
       color: var(--text-sub);
       margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legal-box {
+      background: #F4F1EC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      text-align: left;
+      font-size: 0.76rem;
+      line-height: 1.75;
+      color: var(--text-sub);
+    }
+
+    .legal-box h3 {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .legal-box ul {
+      padding-left: 1.2em;
+      margin-bottom: 8px;
+    }
+
+    .legal-box li {
+      margin-bottom: 4px;
+    }
+
+    .license-line {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.74rem;
+      text-align: center;
     }
 
     @media (max-width: 640px) {
@@ -580,7 +617,7 @@
 <body>
   <div class="container">
     <div class="notice-banner">
-      ※ 本アプリはうつ病の感覚・体験の一例を紹介する教育コンテンツです。感じ方には個人差があり、医療診断を目的とするものではありません。
+      ※ 本アプリはうつ病の感覚・体験の一例を紹介する教育コンテンツです。感じ方には個人差があり、医療診断を目的とするものではありません。また、本アプリの独自イラスト・コード・構成の著作権は制作者に帰属し、特定の第三者著作物や医療機関の公式見解を複製・代理するものではありません。
     </div>
 
     <header>
@@ -690,13 +727,14 @@
                 <!-- Person Head on Pillow (clean hair + deeply sad/painful face) -->
                 <circle cx="315" cy="212" r="20" fill="#E3C7B0"/>
                 <path d="M294 210 C294 185, 336 185, 336 210 C328 200, 319 199, 315 203 C310 199, 302 200, 294 210 Z" fill="#3B3532"/>
-                <!-- Tear & distressed eyebrows -->
-                <path d="M303 207 L312 213" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M327 207 L318 213" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="307" cy="216" r="2.2" fill="#222"/>
-                <circle cx="323" cy="216" r="2.2" fill="#222"/>
-                <path d="M307 227 Q315 218 323 227" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round"/>
-                <path d="M326 219 Q329 225 326 229 Q323 225 326 219 Z" fill="#7FB3D5"/>
+                <!-- Deeply sad / weeping expression (raised inner brows, droopy eyes, trembling mouth) -->
+                <path d="M301 211 Q306 205 312 206" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                <path d="M329 211 Q324 205 318 206" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                <path d="M303 216 Q307 219 311 215" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                <path d="M319 215 Q323 219 327 216" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                <path d="M308 228 Q312 224 315 227 Q318 224 322 228" fill="none" stroke="#222" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M326 219 Q330 227 326 233 Q322 227 326 219 Z" fill="#7FB3D5"/>
+                <path d="M304 220 Q301 226 304 231 Q307 226 304 220 Z" fill="#7FB3D5" opacity="0.8"/>
                 <!-- Heavy Blanket -->
                 <path d="M332 196 C380 185, 485 185, 535 212 L535 256 L332 256 Z" fill="#465760"/>
                 <text x="415" y="56" font-size="13" fill="#3A6073" text-anchor="middle" font-weight="bold">体が鉛のように重い…</text>
@@ -717,34 +755,34 @@
           <div class="stage-wrapper" id="stage-2">
             <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
               <rect width="600" height="340" fill="#F2F6F8" class="desaturate-target"/>
-              <!-- Left Speaker Bubble (Normal) -->
+              <!-- Left Speaker Bubble (Normal - upper) -->
               <g class="normal-only">
-                <rect x="65" y="55" width="210" height="68" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
-                <text x="170" y="94" font-size="16" fill="#2C3539" text-anchor="middle" font-weight="bold">「無理せず頑張ってね！」</text>
-                <rect x="315" y="55" width="220" height="68" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
-                <text x="425" y="94" font-size="16" fill="#2C3539" text-anchor="middle" font-weight="bold">「気分転換に出かけようよ」</text>
+                <rect x="60" y="34" width="215" height="62" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
+                <text x="167" y="71" font-size="15" fill="#2C3539" text-anchor="middle" font-weight="bold">「無理せず頑張ってね！」</text>
+                <rect x="325" y="34" width="215" height="62" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
+                <text x="432" y="71" font-size="15" fill="#2C3539" text-anchor="middle" font-weight="bold">「気分転換に出かけようよ」</text>
               </g>
 
-              <!-- Filter ON Distorted Bubbles -->
+              <!-- Filter ON Distorted Bubbles (shifted lower & clearly separated from normal text) -->
               <g class="filter-only">
-                <polygon points="58,52 280,45 272,130 62,124" fill="#3A474E"/>
-                <text x="169" y="84" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">「今のままじゃダメだ…」</text>
-                <text x="169" y="106" font-size="12.5" fill="#D2DEE4" text-anchor="middle">何をどう頑張ればいいの？</text>
+                <polygon points="56,112 282,106 274,184 62,178" fill="#3A474E"/>
+                <text x="169" y="139" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="bold">「今のままじゃダメだ…」</text>
+                <text x="169" y="161" font-size="12" fill="#D2DEE4" text-anchor="middle">何をどう頑張ればいいの？</text>
 
-                <polygon points="315,48 540,56 534,132 322,126" fill="#3A474E"/>
-                <text x="428" y="84" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">「楽しめない自分が悪い」</text>
-                <text x="428" y="106" font-size="12.5" fill="#D2DEE4" text-anchor="middle">誘いに応えられず罪悪感…</text>
+                <polygon points="318,108 544,114 536,184 324,178" fill="#3A474E"/>
+                <text x="431" y="139" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="bold">「楽しめない自分が悪い」</text>
+                <text x="431" y="161" font-size="12" fill="#D2DEE4" text-anchor="middle">誘いに応えられず罪悪感…</text>
 
                 <!-- Arrows pushing down -->
-                <path d="M170 136 L250 175" stroke="#5C6B73" stroke-width="2.5" stroke-dasharray="5,4"/>
-                <path d="M425 136 L350 175" stroke="#5C6B73" stroke-width="2.5" stroke-dasharray="5,4"/>
+                <path d="M175 188 L252 212" stroke="#5C6B73" stroke-width="2.2" stroke-dasharray="5,4"/>
+                <path d="M425 188 L348 212" stroke="#5C6B73" stroke-width="2.2" stroke-dasharray="5,4"/>
               </g>
 
-              <!-- Person Center (clean natural hair + deeply sad/painful expression) -->
-              <g class="desaturate-target">
-                <circle cx="300" cy="206" r="30" fill="#F6D0B1"/>
-                <path d="M269 203 C269 165, 331 165, 331 203 C322 189, 309 187, 300 194 C291 187, 278 189, 269 203 Z" fill="#4B3E37"/>
-                <path d="M262 244 C262 234, 338 234, 338 244 L348 272 L252 272 Z" fill="#5C8396"/>
+              <!-- Person Center (clean natural hair + deeply sad/weeping expression) -->
+              <g class="desaturate-target" transform="translate(0, 14)">
+                <circle cx="300" cy="206" r="29" fill="#F6D0B1"/>
+                <path d="M270 203 C270 166, 330 166, 330 203 C321 189, 309 187, 300 194 C291 187, 279 189, 270 203 Z" fill="#4B3E37"/>
+                <path d="M263 242 C263 233, 337 233, 337 242 L346 266 L254 266 Z" fill="#5C8396"/>
 
                 <!-- Normal Smile -->
                 <g class="normal-only">
@@ -752,14 +790,15 @@
                   <circle cx="311" cy="208" r="3" fill="#333"/>
                   <path d="M290 220 Q300 229 310 220" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
                 </g>
-                <!-- Deeply Sad / Painful -->
+                <!-- Deeply Sad / Weeping -->
                 <g class="filter-only">
-                  <path d="M279 199 L294 207" stroke="#222" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M321 199 L306 207" stroke="#222" stroke-width="2.8" stroke-linecap="round"/>
-                  <circle cx="287" cy="212" r="3" fill="#222"/>
-                  <circle cx="313" cy="212" r="3" fill="#222"/>
-                  <path d="M288 229 Q300 216 312 229" fill="none" stroke="#222" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M283 216 Q280 224 283 229 Q286 224 283 216 Z" fill="#7FB3D5"/>
+                  <path d="M279 211 Q287 203 295 205" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M321 211 Q313 203 305 205" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M282 216 Q287 220 292 215" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M308 215 Q313 220 318 216" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M290 232 Q295 226 300 230 Q305 226 310 232" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M284 220 Q280 229 284 236 Q288 229 284 220 Z" fill="#7FB3D5"/>
+                  <path d="M316 220 Q320 228 316 234 Q312 228 316 220 Z" fill="#7FB3D5" opacity="0.8"/>
                 </g>
               </g>
 
@@ -803,23 +842,34 @@
                   <circle cx="312" cy="160" r="3.2" fill="#333"/>
                   <path d="M289 174 Q300 183 311 174" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
                 </g>
-                <!-- Filter ON: Deeply Sad / Painful -->
+                <!-- Filter ON: Deeply Sad / Weeping -->
                 <g class="filter-only">
-                  <path d="M277 151 L294 159" stroke="#222" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M323 151 L306 159" stroke="#222" stroke-width="2.8" stroke-linecap="round"/>
-                  <circle cx="286" cy="165" r="3.2" fill="#222"/>
-                  <circle cx="314" cy="165" r="3.2" fill="#222"/>
-                  <path d="M287 183 Q300 169 313 183" fill="none" stroke="#222" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M318 169 Q322 178 318 184 Q314 178 318 169 Z" fill="#7FB3D5"/>
+                  <path d="M277 163 Q286 154 295 157" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M323 163 Q314 154 305 157" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M280 169 Q286 173 292 168" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M308 168 Q314 173 320 169" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M289 186 Q294 179 300 184 Q306 179 311 186" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M318 173 Q323 182 318 189 Q313 182 318 173 Z" fill="#7FB3D5"/>
+                  <path d="M282 173 Q278 181 282 187 Q286 181 282 173 Z" fill="#7FB3D5" opacity="0.8"/>
                 </g>
               </g>
 
               <!-- Organized Item Cards (kept crisp above fog so text stays readable) -->
               <!-- Top Left: Food / Loss of Appetite -->
               <rect x="36" y="38" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C5CDD2" stroke-width="2"/>
-              <circle cx="76" cy="84" r="20" fill="#FDE8D7" stroke="#E0A97E" stroke-width="2" class="desaturate-target"/>
-              <circle cx="76" cy="84" r="10" fill="#F29E4C" class="normal-only"/>
-              <circle cx="76" cy="84" r="10" fill="#A0A8AD" class="filter-only"/>
+              <!-- Rice Bowl Illustration (ごはん茶碗) -->
+              <g transform="translate(52, 60)" class="desaturate-target">
+                <!-- Rice mound -->
+                <path d="M6 25 C6 11, 42 11, 42 25 Z" fill="#FFFFFF" stroke="#B8AFA4" stroke-width="1.5"/>
+                <circle cx="17" cy="18" r="1.4" fill="#D5CEC4"/>
+                <circle cx="25" cy="15" r="1.4" fill="#D5CEC4"/>
+                <circle cx="32" cy="19" r="1.4" fill="#D5CEC4"/>
+                <!-- Bowl -->
+                <path d="M4 24 L44 24 C42 38, 34 43, 24 43 C14 43, 6 38, 4 24 Z" fill="#5C8396" stroke="#3A6073" stroke-width="1.5"/>
+                <!-- Steam when normal -->
+                <path d="M18 10 Q16 5 19 2" fill="none" stroke="#A3B5BE" stroke-width="1.6" stroke-linecap="round" class="normal-only"/>
+                <path d="M29 10 Q31 5 28 2" fill="none" stroke="#A3B5BE" stroke-width="1.6" stroke-linecap="round" class="normal-only"/>
+              </g>
               <text x="146" y="77" font-size="13.5" fill="#2C3539" text-anchor="middle" font-weight="bold">ごはん</text>
               <text x="146" y="99" font-size="11.5" fill="#5A6B73" text-anchor="middle" class="normal-only">おいしそう</text>
               <text x="146" y="99" font-size="11.5" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">食欲がない</text>
@@ -830,7 +880,7 @@
               <path d="M414 84 L422 62 L430 106 L438 58 L446 110 L454 72 L462 84" fill="none" stroke="#A94442" stroke-width="2.8" class="filter-only"/>
               <text x="514" y="77" font-size="13.5" fill="#2C3539" text-anchor="middle" font-weight="bold">音・会話</text>
               <text x="514" y="99" font-size="11.5" fill="#5A6B73" text-anchor="middle" class="normal-only">聞き取れる</text>
-              <text x="514" y="99" font-size="11.5" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">うるさい・不明</text>
+              <text x="514" y="99" font-size="11.5" fill="#A94442" text-anchor="middle" font-weight="bold" class="filter-only">うるさい・聞き取れない</text>
 
               <!-- Bottom Left: Book -->
               <rect x="36" y="212" width="166" height="92" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C5CDD2" stroke-width="2"/>
@@ -1016,7 +1066,18 @@
     </section>
 
     <footer>
-      ココロのフィルター体験 — 理解と優しさの小さなきっかけに
+      <div style="font-weight: 600; color: var(--text-main);">ココロのフィルター体験 — 理解と優しさの小さなきっかけに</div>
+      <div class="legal-box">
+        <h3>免責事項・帰属およびライセンス表記</h3>
+        <ul>
+          <li><strong>医療誤認の防止（免責事項）：</strong>本アプリはうつ病に関する感覚・体験の一例を紹介する教育・啓発コンテンツです。症状や感じ方には個人差があり、医療上の診断・治療・予防・医学的助言を目的としたものではありません。ご自身や周囲の方の体調に不安がある場合は、医療機関や専門の相談窓口へご相談ください。</li>
+          <li><strong>第三者著作物・組織との非関連：</strong>本アプリに掲載されている独自イラスト（SVG）、文章、プログラムコード、画面構成はオリジナルで制作されたものであり、特定の第三者の著作物を複製したものではありません。また、特定の医療機関・団体・企業等の公式見解を代理・代表するものではありません。</li>
+          <li><strong>無保証：</strong>本アプリの利用によって生じたいかなる損害についても、制作者は責任を負いかねます。あらかじめご了承ください。</li>
+        </ul>
+        <div class="license-line">
+          © 2027 ココロのフィルター体験 制作者 ／ ライセンス：無断転載・商用二次利用・再配布を禁じます（教育・理解促進目的での共有・リンクは歓迎します）。
+        </div>
+      </div>
     </footer>
   </div>
 
