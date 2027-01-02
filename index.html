@@ -562,11 +562,18 @@
       border-top: 1px solid var(--border);
     }
 
+    .header-note {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
     .legal-box {
       background: #F4F1EC;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 10px 16px;
       margin-top: 14px;
       text-align: left;
       font-size: 0.76rem;
@@ -574,10 +581,38 @@
       color: var(--text-sub);
     }
 
-    .legal-box h3 {
+    .legal-box summary {
       font-size: 0.8rem;
+      font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 6px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    .legal-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .legal-box summary::after {
+      content: "＋ 開く";
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .legal-box[open] summary::after {
+      content: "－ 閉じる";
+    }
+
+    .legal-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     .legal-box ul {
@@ -616,13 +651,10 @@
 </head>
 <body>
   <div class="container">
-    <div class="notice-banner">
-      ※ 本アプリはうつ病の感覚・体験の一例を紹介する教育コンテンツです。感じ方には個人差があり、医療診断を目的とするものではありません。また、本アプリの独自イラスト・コード・構成の著作権は制作者に帰属し、特定の第三者著作物や医療機関の公式見解を複製・代理するものではありません。
-    </div>
-
     <header>
       <h1>ココロのフィルター体験</h1>
       <p>スイッチを切り替えて、うつ病のときの「見え方・聞こえ方・重さ」をのぞいてみませんか</p>
+      <p class="header-note">※ 症状や感じ方には個人差があります。</p>
     </header>
 
     <nav class="tabs" role="tablist">
@@ -755,8 +787,8 @@
           <div class="stage-wrapper" id="stage-2">
             <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
               <rect width="600" height="340" fill="#F2F6F8" class="desaturate-target"/>
-              <!-- Left Speaker Bubble (Normal - upper) -->
-              <g class="normal-only">
+              <!-- Left Speaker Bubble (Always visible - upper) -->
+              <g>
                 <rect x="60" y="34" width="215" height="62" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
                 <text x="167" y="71" font-size="15" fill="#2C3539" text-anchor="middle" font-weight="bold">「無理せず頑張ってね！」</text>
                 <rect x="325" y="34" width="215" height="62" rx="16" fill="#FFFFFF" stroke="#5C8396" stroke-width="2.5"/>
@@ -1067,17 +1099,20 @@
 
     <footer>
       <div style="font-weight: 600; color: var(--text-main);">ココロのフィルター体験 — 理解と優しさの小さなきっかけに</div>
-      <div class="legal-box">
-        <h3>免責事項・帰属およびライセンス表記</h3>
-        <ul>
-          <li><strong>医療誤認の防止（免責事項）：</strong>本アプリはうつ病に関する感覚・体験の一例を紹介する教育・啓発コンテンツです。症状や感じ方には個人差があり、医療上の診断・治療・予防・医学的助言を目的としたものではありません。ご自身や周囲の方の体調に不安がある場合は、医療機関や専門の相談窓口へご相談ください。</li>
-          <li><strong>第三者著作物・組織との非関連：</strong>本アプリに掲載されている独自イラスト（SVG）、文章、プログラムコード、画面構成はオリジナルで制作されたものであり、特定の第三者の著作物を複製したものではありません。また、特定の医療機関・団体・企業等の公式見解を代理・代表するものではありません。</li>
-          <li><strong>無保証：</strong>本アプリの利用によって生じたいかなる損害についても、制作者は責任を負いかねます。あらかじめご了承ください。</li>
-        </ul>
-        <div class="license-line">
-          © 2027 ココロのフィルター体験 制作者 ／ ライセンス：無断転載・商用二次利用・再配布を禁じます（教育・理解促進目的での共有・リンクは歓迎します）。
+      <details class="legal-box">
+        <summary>免責事項・帰属およびライセンス表記</summary>
+        <div class="legal-content">
+          <p style="margin-bottom: 8px;">※ 本アプリはうつ病の感覚・体験の一例を紹介する教育コンテンツです。感じ方には個人差があり、医療診断を目的とするものではありません。また、本アプリの独自イラスト・コード・構成の著作権は制作者に帰属し、特定の第三者著作物や医療機関の公式見解を複製・代理するものではありません。</p>
+          <ul>
+            <li><strong>医療誤認の防止（免責事項）：</strong>本アプリはうつ病に関する感覚・体験の一例を紹介する教育・啓発コンテンツです。症状や感じ方には個人差があり、医療上の診断・治療・予防・医学的助言を目的としたものではありません。ご自身や周囲の方の体調に不安がある場合は、医療機関や専門の相談窓口へご相談ください。</li>
+            <li><strong>第三者著作物・組織との非関連：</strong>本アプリに掲載されている独自イラスト（SVG）、文章、プログラムコード、画面構成はオリジナルで制作されたものであり、特定の第三者の著作物を複製したものではありません。また、特定の医療機関・団体・企業等の公式見解を代理・代表するものではありません。</li>
+            <li><strong>無保証：</strong>本アプリの利用によって生じたいかなる損害についても、制作者は責任を負いかねます。あらかじめご了承ください。</li>
+          </ul>
+          <div class="license-line">
+            © 2027 ココロのフィルター体験 制作者 ／ ライセンス：無断転載・商用二次利用・再配布を禁じます（教育・理解促進目的での共有・リンクは歓迎します）。
+          </div>
         </div>
-      </div>
+      </details>
     </footer>
   </div>
 
